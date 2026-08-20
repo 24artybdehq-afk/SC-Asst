@@ -1,0 +1,2614 @@
+<title>Staff Capt Asst</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f6b3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Staff Capt Asst">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #eef1e6;
+    --surface: #f9fbf4;
+    --surface-2: #e1e8d3;
+    --ink: #1e2818;
+    --ink-dim: #5a684f;
+    --line: #c7d2b4;
+    --accent: #3f6b3f;
+    --accent-soft: #dae8d7;
+    --accent-ink: #f6fbf2;
+    --brass: #9c7d33;
+    --brass-soft: #ede3c5;
+    --danger: #a13f2e;
+    --danger-soft: #f3ddd6;
+    --good: #2f7a4d;
+    --good-soft: #d9ecdf;
+    --warn: #94781f;
+    --warn-soft: #ece4c4;
+    --shadow: 0 1px 2px rgba(24,32,17,0.07), 0 6px 20px -12px rgba(24,32,17,0.28);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10150d;
+      --surface: #171f14;
+      --surface-2: #212b1b;
+      --ink: #e6ecdb;
+      --ink-dim: #99a988;
+      --line: #313f28;
+      --accent: #82b06f;
+      --accent-soft: #263620;
+      --accent-ink: #0f170c;
+      --brass: #cfa95c;
+      --brass-soft: #392f1a;
+      --danger: #dd8468;
+      --danger-soft: #3a241d;
+      --good: #7cc48f;
+      --good-soft: #1f3324;
+      --warn: #d8bd67;
+      --warn-soft: #392f17;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10150d;
+    --surface: #171f14;
+    --surface-2: #212b1b;
+    --ink: #e6ecdb;
+    --ink-dim: #99a988;
+    --line: #313f28;
+    --accent: #82b06f;
+    --accent-soft: #263620;
+    --accent-ink: #0f170c;
+    --brass: #cfa95c;
+    --brass-soft: #392f1a;
+    --danger: #dd8468;
+    --danger-soft: #3a241d;
+    --good: #7cc48f;
+    --good-soft: #1f3324;
+    --warn: #d8bd67;
+    --warn-soft: #392f17;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+  .mono, input[type="date"], input[type="time"], .date-cell, .time-cell, .stat-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { font: inherit; cursor: pointer; }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  header.top .title-block h1 {
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    margin: 0 0 2px;
+    letter-spacing: 0.01em;
+  }
+  header.top .title-block p {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    max-width: 46ch;
+  }
+  header.top .clock {
+    text-align: right;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+  }
+  header.top .clock .day {
+    display: block;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .voice-lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+  }
+  .voice-lang-toggle .field-label { margin: 0; }
+  .lang-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-dim);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .lang-btn.active { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .mic-btn {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-dim);
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mic-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mic-btn[hidden] { display: none; }
+  .mic-btn.listening {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+    animation: mic-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes mic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(161,63,46,0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(161,63,46,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mic-btn.listening { animation: none; }
+  }
+  .field-with-mic { display: flex; gap: 6px; align-items: center; }
+  .field-with-mic input { flex: 1; min-width: 0; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-tile .stat-num {
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    display: block;
+  }
+  .stat-tile .stat-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+  .stat-tile.warn .stat-num { color: var(--danger); }
+  .stat-tile.good .stat-num { color: var(--good); }
+  .stat-tile.pending .stat-num { color: var(--warn); }
+
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.tabs button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 4px;
+    margin-right: 22px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    color: var(--ink-dim);
+  }
+  nav.tabs button[data-local-active="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  section.panel { display: none; }
+  section.panel[data-local-active="true"] { display: block; }
+
+  .composer {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .composer .row1 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .composer input[type="text"].main-input {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .composer input[type="number"].guests-input {
+    flex: none;
+    width: 96px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .room-select-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .room-select-row .field-label { margin: 0; }
+  select.room-multiselect {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+    color: var(--ink);
+    min-width: 170px;
+    max-width: 280px;
+  }
+  input.new-room-input {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.86rem;
+    color: var(--ink);
+    max-width: 180px;
+  }
+  .field-row-inline { display: flex; gap: 6px; }
+  .field-row-inline input { flex: 1; min-width: 0; }
+  .composer .send-btn {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 8px;
+    padding: 0 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .composer .more-toggle {
+    background: none;
+    border: none;
+    color: var(--ink-dim);
+    font-size: 0.78rem;
+    padding: 8px 2px 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .composer .more-fields {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .composer .more-fields.open { display: grid; }
+  .composer .more-fields label {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+    margin-bottom: 3px;
+  }
+  .composer .more-fields input, .composer .more-fields textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 0.86rem;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .composer .more-fields textarea { resize: vertical; min-height: 44px; }
+  #roomMealsComposer { grid-column: 1 / -1; }
+  .composer-meal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .composer-meal-row {
+    display: grid;
+    grid-template-columns: auto 1fr 0.8fr 1.4fr auto auto;
+    gap: 6px;
+    align-items: center;
+  }
+  @media (max-width: 760px) { .composer-meal-row { grid-template-columns: 1fr 1fr; } }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+
+  .task-group { margin-bottom: 26px; }
+  .task-group:last-child { margin-bottom: 0; }
+  .group-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: var(--ink-dim);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  .group-heading .group-count {
+    font-size: 0.78rem;
+    color: var(--ink);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px 9px;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .chip.category-chip {
+    background: var(--surface-2);
+    color: var(--ink-dim);
+    border: 1px solid var(--line);
+  }
+
+  .completed-section {
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .completed-section > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .completed-section > summary::-webkit-details-marker { display: none; }
+  .completed-section > summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--ink-dim);
+    transition: transform 0.15s ease;
+  }
+  .completed-section[open] > summary::before { transform: rotate(90deg); }
+  .completed-section .list { margin-top: 4px; }
+
+  .task-row, .room-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+  }
+  .task-row.overdue { border-color: var(--danger); }
+
+  .task-row .grid {
+    display: grid;
+    grid-template-columns: 1.8fr 0.9fr 0.9fr 0.9fr auto auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .personal-row .grid {
+    grid-template-columns: 2fr 0.9fr auto auto auto;
+  }
+  .sort-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+  }
+  .sort-row select {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    font-family: inherit;
+  }
+  .room-card .grid {
+    display: grid;
+    grid-template-columns: 0.55fr 1fr 0.4fr 1fr 1.15fr 1.15fr auto auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .datetime-pair { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+  @media (max-width: 760px) {
+    .task-row .grid, .room-card .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  [contenteditable="true"] {
+    outline: none;
+    border-bottom: 1px dashed transparent;
+    min-height: 1.2em;
+  }
+  [contenteditable="true"]:hover { border-bottom-color: var(--line); }
+  [contenteditable="true"]:focus { border-bottom-color: var(--accent); }
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--ink-dim);
+    opacity: 0.7;
+  }
+
+  input[type="date"].date-cell, input[type="time"].time-cell {
+    border: none;
+    border-bottom: 1px dashed transparent;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.9rem;
+    padding: 0 0 1px;
+    width: 100%;
+    max-width: 128px;
+  }
+  input[type="time"].time-cell { max-width: 92px; }
+  input[type="date"].date-cell:hover, input[type="time"].time-cell:hover { border-bottom-color: var(--line); }
+  input[type="date"].date-cell:focus, input[type="time"].time-cell:focus { border-bottom-color: var(--accent); outline: none; }
+  input[type="date"].date-cell::-webkit-calendar-picker-indicator, input[type="time"].time-cell::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+  :root:not([data-theme="light"]) input[type="date"].date-cell::-webkit-calendar-picker-indicator,
+  :root:not([data-theme="light"]) input[type="time"].time-cell::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+  :root[data-theme="dark"] input[type="date"].date-cell::-webkit-calendar-picker-indicator,
+  :root[data-theme="dark"] input[type="time"].time-cell::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+
+  .field-label {
+    display: block;
+    font-size: 0.63rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+    margin-bottom: 2px;
+  }
+  .task-text { font-weight: 600; font-size: 1rem; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .chip[data-state="Low"], .chip[data-state="Pending"], .chip[data-state="Reserved"] { background: var(--warn-soft); color: var(--warn); }
+  .chip[data-state="Medium"], .chip[data-state="In Progress"] { background: var(--accent-soft); color: var(--accent); }
+  .chip[data-state="High"] { background: var(--brass-soft); color: var(--brass); }
+  .chip[data-state="Urgent"], .chip[data-state="Occupied"] { background: var(--danger-soft); color: var(--danger); }
+  .chip[data-state="Done"], .chip[data-state="Vacant"] { background: var(--good-soft); color: var(--good); }
+
+  .overdue-badge {
+    display: none;
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .task-row.overdue .overdue-badge { display: inline-flex; }
+
+  .remove-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .remove-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  details.more {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  details.more summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+  .note-field {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    min-height: 46px;
+  }
+
+  .protocol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .toggle-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+  .toggle-pill input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  .protocol-text {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .reception-list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .reception-person {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reception-person .protocol-text { flex: 1; margin: 0; }
+  .person-remove {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .person-remove:hover { border-color: var(--danger); color: var(--danger); }
+  .add-person-btn {
+    align-self: flex-start;
+    background: none;
+    border: 1px dashed var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+  .add-person-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .meals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .meal-row {
+    display: grid;
+    grid-template-columns: auto 1fr 0.8fr 1.4fr auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (max-width: 760px) { .meal-row { grid-template-columns: 1fr 1fr; } }
+  .meal-row .protocol-text { margin: 0; }
+  .chip.meal-type-chip { background: var(--surface-2); color: var(--ink-dim); border: 1px solid var(--line); }
+  .chip.meal-paidby-chip { background: var(--surface-2); color: var(--ink-dim); border: 1px solid var(--line); }
+  .chip.meal-paidby-chip[data-state="Guest"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .chip.meal-paidby-chip[data-state="Bde HQ"] { background: var(--brass-soft); color: var(--brass); border-color: transparent; }
+  .meal-remove {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .meal-remove:hover { border-color: var(--danger); color: var(--danger); }
+  .add-meal-btn {
+    align-self: flex-start;
+    background: none;
+    border: 1px dashed var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+  .add-meal-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .edit-record-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .edit-record-btn {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .room-card[data-local-editing="true"] .edit-record-btn {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .room-card:not([data-local-editing="true"]) .protocol-grid,
+  .room-card:not([data-local-editing="true"]) .reception-list,
+  .room-card:not([data-local-editing="true"]) .meals-list {
+    pointer-events: none;
+    opacity: 0.65;
+  }
+  .room-card:not([data-local-editing="true"]) .grid [contenteditable="true"],
+  .room-card:not([data-local-editing="true"]) .grid input[type="date"],
+  .room-card:not([data-local-editing="true"]) .grid input[type="time"] {
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  .room-card[data-local-editing="true"] {
+    border-color: var(--accent);
+  }
+
+  .room-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .room-box {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 6px;
+    text-align: center;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    transition: transform 0.1s ease;
+  }
+  .room-box:hover { transform: translateY(-1px); }
+  .room-box.is-occupied { background: var(--danger); color: var(--accent-ink); }
+  .room-box.is-reserved { background: var(--warn); color: var(--accent-ink); }
+  .room-box.is-vacant { background: var(--good); color: var(--accent-ink); }
+  .room-box.is-add {
+    background: none;
+    border: 1px dashed var(--line);
+    color: var(--ink-dim);
+  }
+  .room-box.is-add:hover { border-color: var(--accent); color: var(--accent); }
+
+  .empty-note {
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+    padding: 18px 4px;
+    text-align: center;
+  }
+
+  footer.foot {
+    margin-top: 34px;
+    color: var(--ink-dim);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="title-block">
+      <h1>Staff Capt Asst</h1>
+      <p>My virtual assistant</p>
+    </div>
+    <div class="voice-lang-toggle" id="voiceLangToggle" artifact-local>
+      <span class="field-label">Voice input</span>
+      <button type="button" class="lang-btn active" data-lang="en-US">EN</button>
+      <button type="button" class="lang-btn" data-lang="bn-BD">বাংলা</button>
+    </div>
+    <div class="clock">
+      <span class="day" id="clockDay">—</span>
+      <span id="clockTime">—</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-tile">
+      <span class="stat-num mono" id="statPending">0</span>
+      <span class="stat-label">Open tasks</span>
+    </div>
+    <div class="stat-tile warn">
+      <span class="stat-num mono" id="statOverdue">0</span>
+      <span class="stat-label">Overdue</span>
+    </div>
+    <div class="stat-tile">
+      <span class="stat-num mono" id="statOccupied">0</span>
+      <span class="stat-label">Rooms occupied</span>
+    </div>
+    <div class="stat-tile pending">
+      <span class="stat-num mono" id="statReserved">0</span>
+      <span class="stat-label">Rooms reserved</span>
+    </div>
+    <div class="stat-tile good">
+      <span class="stat-num mono" id="statVacant">0</span>
+      <span class="stat-label">Rooms vacant</span>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button type="button" data-tab="tasks" data-local-active="true">Tasks</button>
+    <button type="button" data-tab="rooms">Mess &amp; Rooms</button>
+    <button type="button" data-tab="personal">Personal Tasks</button>
+  </nav>
+
+  <!-- TASKS PANEL -->
+  <section class="panel" id="panel-tasks" data-local-active="true">
+    <div class="composer" artifact-local>
+      <div class="row1">
+        <input type="text" class="main-input" id="taskInput" placeholder="New task?">
+        <button type="button" class="mic-btn" id="taskMic" title="Dictate task by voice" aria-label="Dictate task by voice">🎤</button>
+        <button type="button" class="send-btn" id="taskSend">Add task</button>
+      </div>
+      <button type="button" class="more-toggle" id="taskMoreToggle">+ segment, deadline, priority, assignee, notes</button>
+      <div class="more-fields" id="taskMoreFields">
+        <div>
+          <label>Segment</label>
+          <input type="text" id="taskCategory" placeholder="Bungalow / Mess / AQ Branch / Other" list="categoryOptions">
+          <datalist id="categoryOptions">
+            <option value="Bungalow"><option value="Mess"><option value="AQ Branch"><option value="Other">
+          </datalist>
+        </div>
+        <div>
+          <label>Order given by</label>
+          <input type="text" id="taskGivenBy" placeholder="Who instructed it">
+        </div>
+        <div>
+          <label>Assigned to</label>
+          <input type="text" id="taskAssignee" placeholder="Who's executing it">
+        </div>
+        <div>
+          <label>Deadline</label>
+          <input type="date" id="taskDeadline">
+        </div>
+        <div>
+          <label>Priority</label>
+          <input type="text" id="taskPriority" placeholder="Low / Medium / High / Urgent" list="priorityOptions">
+          <datalist id="priorityOptions">
+            <option value="Low"><option value="Medium"><option value="High"><option value="Urgent">
+          </datalist>
+        </div>
+        <div>
+          <label>Requirements</label>
+          <textarea id="taskReq" placeholder="What's needed to do this"></textarea>
+        </div>
+        <div>
+          <label>Challenges</label>
+          <textarea id="taskChal" placeholder="Anything blocking it"></textarea>
+        </div>
+        <div>
+          <label>Doubts</label>
+          <textarea id="taskDoubt" placeholder="Questions to clarify with command"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="sort-row" artifact-local>
+      <label for="taskSort">Sort tasks by</label>
+      <select id="taskSort">
+        <option value="added">Order added</option>
+        <option value="deadline">Deadline</option>
+        <option value="priority">Priority</option>
+        <option value="givenBy">Order given by</option>
+      </select>
+    </div>
+
+    <div id="taskGroups">
+      <div class="task-group" data-category="Bungalow">
+        <h3 class="group-heading">Bungalow <span class="group-count mono" id="count-Bungalow">0</span></h3>
+        <div class="list" id="taskList-Bungalow">
+          <p class="empty-note" data-empty-for="Bungalow">No Bungalow tasks yet.</p>
+        </div>
+      </div>
+      <div class="task-group" data-category="Mess">
+        <h3 class="group-heading">Mess <span class="group-count mono" id="count-Mess">0</span></h3>
+        <div class="list" id="taskList-Mess">
+          <p class="empty-note" data-empty-for="Mess">No Mess tasks yet.</p>
+        </div>
+      </div>
+      <div class="task-group" data-category="AQBranch">
+        <h3 class="group-heading">AQ Branch <span class="group-count mono" id="count-AQBranch">0</span></h3>
+        <div class="list" id="taskList-AQBranch">
+          <p class="empty-note" data-empty-for="AQBranch">No AQ Branch tasks yet.</p>
+        </div>
+      </div>
+      <div class="task-group" data-category="Other">
+        <h3 class="group-heading">Other <span class="group-count mono" id="count-Other">0</span></h3>
+        <div class="list" id="taskList-Other">
+          <p class="empty-note" data-empty-for="Other">No other tasks yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="completed-section">
+      <summary class="group-heading">Completed Tasks <span class="group-count mono" id="count-Completed">0</span></summary>
+      <div class="list" id="taskList-Completed">
+        <p class="empty-note" data-empty-for="Completed">Nothing completed yet.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- PERSONAL TASKS PANEL -->
+  <section class="panel" id="panel-personal" data-local-active="false">
+    <div class="composer" artifact-local>
+      <div class="row1">
+        <input type="text" class="main-input" id="personalInput" placeholder="New personal task?">
+        <button type="button" class="mic-btn" id="personalMic" title="Dictate task by voice" aria-label="Dictate task by voice">🎤</button>
+        <button type="button" class="send-btn" id="personalSend">Add task</button>
+      </div>
+      <button type="button" class="more-toggle" id="personalMoreToggle">+ deadline, priority, notes</button>
+      <div class="more-fields" id="personalMoreFields">
+        <div>
+          <label>Deadline</label>
+          <input type="date" id="personalDeadline">
+        </div>
+        <div>
+          <label>Priority</label>
+          <input type="text" id="personalPriority" placeholder="Low / Medium / High / Urgent" list="priorityOptions">
+        </div>
+        <div>
+          <label>Notes</label>
+          <textarea id="personalNotes" placeholder="Anything else to remember"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="list" id="personalTaskList">
+      <p class="empty-note" id="personalEmpty">No personal tasks yet.</p>
+    </div>
+  </section>
+
+  <!-- ROOMS PANEL -->
+  <section class="panel" id="panel-rooms" data-local-active="false">
+    <div class="composer" artifact-local>
+      <div class="row1">
+        <input type="text" class="main-input" id="roomOccupant" placeholder="Occupant name — leave blank for vacant">
+        <button type="button" class="mic-btn" id="roomOccupantMic" title="Dictate occupant name by voice" aria-label="Dictate occupant name by voice">🎤</button>
+        <input type="number" class="guests-input" id="roomGuests" min="1" placeholder="Guests">
+        <button type="button" class="send-btn" id="roomSend">Allot / save</button>
+      </div>
+      <div class="room-select-row">
+        <span class="field-label">Room(s) — select one or more</span>
+        <select multiple id="roomMultiSelect" class="room-multiselect" size="4"></select>
+        <input type="text" class="new-room-input" id="roomInput" placeholder="+ New room name">
+      </div>
+      <button type="button" class="more-toggle" id="roomMoreToggle">+ contact, dates &amp; times, reception, mess waiter, meals, gifts</button>
+      <div class="more-fields" id="roomMoreFields">
+        <div>
+          <label>Rank / unit / contact</label>
+          <div class="field-with-mic">
+            <input type="text" id="roomContact">
+            <button type="button" class="mic-btn" id="roomContactMic" title="Dictate by voice" aria-label="Dictate contact by voice">🎤</button>
+          </div>
+        </div>
+        <div>
+          <label>Check-in</label>
+          <div class="field-row-inline">
+            <input type="date" id="roomCheckin">
+            <input type="time" id="roomCheckinTime">
+          </div>
+        </div>
+        <div>
+          <label>Check-out</label>
+          <div class="field-row-inline">
+            <input type="date" id="roomCheckout">
+            <input type="time" id="roomCheckoutTime">
+          </div>
+        </div>
+        <div>
+          <label>Reception party</label>
+          <input type="text" id="roomReceiver" placeholder="Comma-separated names">
+        </div>
+        <div>
+          <label>Assigned mess waiter/waiters</label>
+          <input type="text" id="roomWaiter" placeholder="e.g. Corporal Karim, Sepoy Anwar">
+        </div>
+        <div>
+          <label>Gift planned (what)</label>
+          <input type="text" id="roomGift">
+        </div>
+        <div>
+          <label>Bouquet type (if any)</label>
+          <input type="text" id="roomBouquet">
+        </div>
+        <div class="composer-meals" id="roomMealsComposer">
+          <label>Meals</label>
+          <div class="composer-meal-list" id="roomMealRows"></div>
+          <button type="button" class="add-meal-btn" id="roomAddMealBtn">+ Add meal</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-board" id="roomBoard" artifact-local></div>
+
+    <div class="list" id="roomList">
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 1</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 2</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 1</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 2</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 3</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 4</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+      <article class="room-card" data-local-editing="false">
+        <div class="grid">
+          <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 5</div></div>
+          <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
+          <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
+          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
+          <button type="button" class="edit-record-btn">Edit record</button>
+          <button type="button" class="remove-btn">Remove</button>
+        </div>
+        <details class="more">
+          <summary>Reception &amp; protocol</summary>
+          <div class="reception-list">
+            <span class="field-label">Reception party (who received the guest)</span>
+            <button type="button" class="add-person-btn">+ Add person</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
+<span>Flower bouquet given</span></label>
+            <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Fruit basket given</span></label>
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Chocolate box given</span></label>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
+<span>Mess waiter assigned</span></label>
+            <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Welcome drinks arranged</span></label>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill gift-planned-pill"><input type="checkbox">
+<span>Gift planned</span></label>
+            <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+          </div>
+          <div class="meals-list">
+            <span class="field-label">Meals (add a row per sitting — breakfast, lunch, tea break, dinner)</span>
+            <button type="button" class="add-meal-btn">+ Add meal</button>
+          </div>
+          <div class="protocol-grid">
+            <label class="toggle-pill"><input type="checkbox">
+<span>Session at Golpogriho</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Room rent charged</span></label>
+            <label class="toggle-pill"><input type="checkbox">
+<span>Meals / other costs paid by guest</span></label>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Changes save automatically for you. Automatic check-ins go out at 6 AM, 1 PM, 6 PM and 9 PM (Dhaka time) summarising anything overdue or unresolved.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- capability probe (best-effort, page works either way) ----------
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("artifact").catch(function () {});
+  }
+
+  // ---------- tabs (local per viewer) ----------
+  var tabButtons = document.querySelectorAll("nav.tabs button[data-tab]");
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      tabButtons.forEach(function (b) {
+        b.setAttribute("data-local-active", String(b === btn));
+      });
+      document.getElementById("panel-tasks").setAttribute("data-local-active", String(target === "tasks"));
+      document.getElementById("panel-personal").setAttribute("data-local-active", String(target === "personal"));
+      document.getElementById("panel-rooms").setAttribute("data-local-active", String(target === "rooms"));
+    });
+  });
+
+  // ---------- clock ----------
+  function tick() {
+    var now = new Date();
+    var dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "Asia/Dhaka" });
+    var timeFmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" });
+    document.getElementById("clockDay").textContent = dayFmt.format(now);
+    document.getElementById("clockTime").textContent = timeFmt.format(now) + " Dhaka";
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  // ---------- helpers ----------
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T00:00:00");
+    if (isNaN(d.getTime())) return iso;
+    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(d);
+  }
+  function todayISO() {
+    var now = new Date();
+    var dhaka = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    return dhaka.getFullYear() + "-" + String(dhaka.getMonth() + 1).padStart(2, "0") + "-" + String(dhaka.getDate()).padStart(2, "0");
+  }
+  function nowHHMM() {
+    var now = new Date();
+    var dhaka = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    return String(dhaka.getHours()).padStart(2, "0") + ":" + String(dhaka.getMinutes()).padStart(2, "0");
+  }
+  function cycleChip(el, states) {
+    el.addEventListener("click", function () {
+      var cur = el.getAttribute("data-state") || states[0];
+      var idx = states.indexOf(cur);
+      var next = states[(idx + 1) % states.length];
+      el.setAttribute("data-state", next);
+      el.textContent = next;
+      recompute();
+    });
+  }
+
+  var CATEGORIES = ["Bungalow", "Mess", "AQ Branch", "Other"];
+  function categorySlug(cat) {
+    return (cat || "Other").replace(/\s+/g, "");
+  }
+  function normalizeCategory(raw) {
+    var match = CATEGORIES.find(function (c) { return c.toLowerCase() === (raw || "").trim().toLowerCase(); });
+    return match || "Other";
+  }
+  // Files a task row into the segment matching its category chip, unless its
+  // status chip reads Done — those live under Completed Tasks until reopened.
+  function refileTaskRow(row) {
+    var catChip = row.querySelector(".category-chip");
+    var statusChip = row.querySelector(".status-chip");
+    var cat = catChip ? catChip.getAttribute("data-state") : "Other";
+    var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
+    var containerId = status === "Done" ? "taskList-Completed" : ("taskList-" + categorySlug(cat));
+    var target = document.getElementById(containerId) || document.getElementById("taskList-Other");
+    if (target && row.parentElement !== target) target.appendChild(row);
+  }
+
+  // ---------- task row builder ----------
+  function buildTaskRow(data) {
+    var row = document.createElement("article");
+    row.className = "task-row";
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    function ce(cls, text, placeholder) {
+      var d = document.createElement("div");
+      d.className = "task-text " + cls;
+      d.setAttribute("contenteditable", "true");
+      d.setAttribute("data-placeholder", placeholder || "");
+      d.textContent = text || "";
+      return d;
+    }
+    function wrap(labelText, node) {
+      var box = document.createElement("div");
+      var lbl = document.createElement("span");
+      lbl.className = "field-label";
+      lbl.textContent = labelText;
+      box.appendChild(lbl);
+      box.appendChild(node);
+      return box;
+    }
+
+    var taskCell = ce("", data.task, "Task description");
+    taskCell.classList.remove("task-text");
+    var taskWrap = wrap("Task", taskCell);
+    taskCell.classList.add("task-text");
+
+    var givenByCell = ce("", data.givenBy, "—");
+    givenByCell.classList.remove("task-text");
+    givenByCell.classList.add("given-by-field");
+    var givenByWrap = wrap("Order given by", givenByCell);
+
+    var assigneeCell = ce("", data.assignee, "Unassigned");
+    assigneeCell.classList.remove("task-text");
+    var assigneeWrap = wrap("Assigned to", assigneeCell);
+
+    var deadlineCell = document.createElement("input");
+    deadlineCell.type = "date";
+    deadlineCell.className = "date-cell";
+    deadlineCell.setAttribute("data-iso", data.deadlineISO || "");
+    deadlineCell.value = data.deadlineISO || "";
+    var deadlineWrap = wrap("Deadline", deadlineCell);
+
+    var priorityChip = document.createElement("button");
+    priorityChip.type = "button";
+    priorityChip.className = "chip priority-chip";
+    var pStates = ["Low", "Medium", "High", "Urgent"];
+    priorityChip.setAttribute("data-state", data.priority || "Low");
+    priorityChip.textContent = data.priority || "Low";
+    cycleChip(priorityChip, pStates);
+
+    var categoryChip = document.createElement("button");
+    categoryChip.type = "button";
+    categoryChip.className = "chip category-chip";
+    categoryChip.setAttribute("data-state", data.category || "Other");
+    categoryChip.textContent = data.category || "Other";
+    categoryChip.addEventListener("click", function () {
+      var idx = CATEGORIES.indexOf(categoryChip.getAttribute("data-state"));
+      var next = CATEGORIES[(idx + 1) % CATEGORIES.length];
+      categoryChip.setAttribute("data-state", next);
+      categoryChip.textContent = next;
+      refileTaskRow(row);
+      recompute();
+    });
+
+    var statusChip = document.createElement("button");
+    statusChip.type = "button";
+    statusChip.className = "chip status-chip";
+    var sStates = ["Pending", "In Progress", "Done"];
+    statusChip.setAttribute("data-state", data.status || "Pending");
+    statusChip.textContent = data.status || "Pending";
+    statusChip.addEventListener("click", function () {
+      var idx = sStates.indexOf(statusChip.getAttribute("data-state"));
+      var next = sStates[(idx + 1) % sStates.length];
+      statusChip.setAttribute("data-state", next);
+      statusChip.textContent = next;
+      refileTaskRow(row);
+      recompute();
+    });
+
+    var overdueBadge = document.createElement("span");
+    overdueBadge.className = "overdue-badge";
+    overdueBadge.textContent = "Overdue";
+
+    var actions = document.createElement("div");
+    var removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", function () {
+      row.remove();
+      recompute();
+    });
+    actions.appendChild(statusChip);
+    actions.appendChild(overdueBadge);
+    actions.appendChild(removeBtn);
+
+    grid.appendChild(taskWrap);
+    grid.appendChild(givenByWrap);
+    grid.appendChild(assigneeWrap);
+    grid.appendChild(deadlineWrap);
+    grid.appendChild(priorityChip);
+    grid.appendChild(categoryChip);
+    grid.appendChild(actions);
+    row.appendChild(grid);
+
+    var details = document.createElement("details");
+    details.className = "more";
+    var summary = document.createElement("summary");
+    summary.textContent = "Requirements, challenges & doubts";
+    details.appendChild(summary);
+
+    var dGrid = document.createElement("div");
+    dGrid.className = "detail-grid";
+
+    [["Requirements", data.requirements, "req-field"], ["Challenges", data.challenges, "chal-field"], ["Doubts", data.doubts, "doubt-field"]].forEach(function (item) {
+      var box = document.createElement("div");
+      var lbl = document.createElement("span");
+      lbl.className = "field-label";
+      lbl.textContent = item[0];
+      var note = document.createElement("div");
+      note.className = "note-field " + item[2];
+      note.setAttribute("contenteditable", "true");
+      note.setAttribute("data-placeholder", "None noted");
+      note.textContent = item[1] || "";
+      box.appendChild(lbl);
+      box.appendChild(note);
+      dGrid.appendChild(box);
+    });
+    details.appendChild(dGrid);
+    row.appendChild(details);
+
+    return row;
+  }
+
+  // ---------- personal task row builder (simpler: no segment, no given-by) ----------
+  function buildPersonalTaskRow(data) {
+    var row = document.createElement("article");
+    row.className = "task-row personal-row";
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    function wrap(labelText, node) {
+      var box = document.createElement("div");
+      var lbl = document.createElement("span");
+      lbl.className = "field-label";
+      lbl.textContent = labelText;
+      box.appendChild(lbl);
+      box.appendChild(node);
+      return box;
+    }
+
+    var taskCell = document.createElement("div");
+    taskCell.className = "task-text";
+    taskCell.setAttribute("contenteditable", "true");
+    taskCell.setAttribute("data-placeholder", "Task description");
+    taskCell.textContent = data.task || "";
+    var taskWrap = wrap("Task", taskCell);
+
+    var deadlineCell = document.createElement("input");
+    deadlineCell.type = "date";
+    deadlineCell.className = "date-cell";
+    deadlineCell.setAttribute("data-iso", data.deadlineISO || "");
+    deadlineCell.value = data.deadlineISO || "";
+    var deadlineWrap = wrap("Deadline", deadlineCell);
+
+    var priorityChip = document.createElement("button");
+    priorityChip.type = "button";
+    priorityChip.className = "chip priority-chip";
+    priorityChip.setAttribute("data-state", data.priority || "Low");
+    priorityChip.textContent = data.priority || "Low";
+    cycleChip(priorityChip, ["Low", "Medium", "High", "Urgent"]);
+
+    var statusChip = document.createElement("button");
+    statusChip.type = "button";
+    statusChip.className = "chip status-chip";
+    statusChip.setAttribute("data-state", data.status || "Pending");
+    statusChip.textContent = data.status || "Pending";
+    cycleChip(statusChip, ["Pending", "In Progress", "Done"]);
+
+    var removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", function () {
+      row.remove();
+      recompute();
+    });
+
+    grid.appendChild(taskWrap);
+    grid.appendChild(deadlineWrap);
+    grid.appendChild(priorityChip);
+    grid.appendChild(statusChip);
+    grid.appendChild(removeBtn);
+    row.appendChild(grid);
+
+    var details = document.createElement("details");
+    details.className = "more";
+    var summary = document.createElement("summary");
+    summary.textContent = "Notes";
+    details.appendChild(summary);
+    var note = document.createElement("div");
+    note.className = "note-field";
+    note.setAttribute("contenteditable", "true");
+    note.setAttribute("data-placeholder", "None noted");
+    note.textContent = data.notes || "";
+    details.appendChild(note);
+    row.appendChild(details);
+
+    return row;
+  }
+
+  // ---------- reception party (one row per person) ----------
+  function buildPersonRow(name) {
+    var row = document.createElement("div");
+    row.className = "reception-person";
+    var field = document.createElement("div");
+    field.className = "protocol-text";
+    field.setAttribute("contenteditable", "true");
+    field.setAttribute("data-placeholder", "Name / role");
+    field.textContent = name || "";
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "person-remove";
+    rm.setAttribute("aria-label", "Remove person");
+    rm.textContent = "×";
+    row.appendChild(field);
+    row.appendChild(rm);
+    return row;
+  }
+  function buildReceptionList(names) {
+    var box = document.createElement("div");
+    box.className = "reception-list";
+    var lbl = document.createElement("span");
+    lbl.className = "field-label";
+    lbl.textContent = "Reception party (who received the guest)";
+    box.appendChild(lbl);
+    (names && names.length ? names : []).forEach(function (n) {
+      box.appendChild(buildPersonRow(n));
+    });
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "add-person-btn";
+    addBtn.textContent = "+ Add person";
+    box.appendChild(addBtn);
+    return box;
+  }
+
+  // ---------- meals (one sitting per row: type, place, time, menu, paid by) ----------
+  var MEAL_TYPES = ["Breakfast", "Lunch", "Tea Break", "Dinner"];
+  var MEAL_PAID_BY = ["Guest", "Bde HQ"];
+  function buildMealRow(type, place, time, menu, paidBy) {
+    var row = document.createElement("div");
+    row.className = "meal-row";
+    var typeChip = document.createElement("button");
+    typeChip.type = "button";
+    typeChip.className = "chip meal-type-chip";
+    typeChip.setAttribute("data-state", type || "Breakfast");
+    typeChip.textContent = type || "Breakfast";
+    cycleChip(typeChip, MEAL_TYPES);
+    var placeField = document.createElement("div");
+    placeField.className = "protocol-text meal-place";
+    placeField.setAttribute("contenteditable", "true");
+    placeField.setAttribute("data-placeholder", "Place");
+    placeField.textContent = place || "";
+    var timeField = document.createElement("div");
+    timeField.className = "protocol-text meal-time";
+    timeField.setAttribute("contenteditable", "true");
+    timeField.setAttribute("data-placeholder", "Time");
+    timeField.textContent = time || "";
+    var menuField = document.createElement("div");
+    menuField.className = "protocol-text meal-menu";
+    menuField.setAttribute("contenteditable", "true");
+    menuField.setAttribute("data-placeholder", "Menu (optional)");
+    menuField.textContent = menu || "";
+    var paidByChip = document.createElement("button");
+    paidByChip.type = "button";
+    paidByChip.className = "chip meal-paidby-chip";
+    paidByChip.setAttribute("data-state", paidBy || "Guest");
+    paidByChip.textContent = "Bill: " + (paidBy || "Guest");
+    cycleChip(paidByChip, MEAL_PAID_BY);
+    paidByChip.addEventListener("click", function () {
+      paidByChip.textContent = "Bill: " + paidByChip.getAttribute("data-state");
+    });
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "meal-remove";
+    rm.setAttribute("aria-label", "Remove meal");
+    rm.textContent = "×";
+    row.appendChild(typeChip);
+    row.appendChild(placeField);
+    row.appendChild(timeField);
+    row.appendChild(menuField);
+    row.appendChild(paidByChip);
+    row.appendChild(rm);
+    return row;
+  }
+  function buildMealsList(meals) {
+    var box = document.createElement("div");
+    box.className = "meals-list";
+    var lbl = document.createElement("span");
+    lbl.className = "field-label";
+    lbl.textContent = "Meals (add a row per sitting — breakfast, lunch, tea break, dinner)";
+    box.appendChild(lbl);
+    (meals && meals.length ? meals : []).forEach(function (m) {
+      box.appendChild(buildMealRow(m.type, m.place, m.time, m.menu, m.paidBy));
+    });
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "add-meal-btn";
+    addBtn.textContent = "+ Add meal";
+    box.appendChild(addBtn);
+    return box;
+  }
+
+  // ---------- meal rows built inside the (local, unsynced) room composer ----------
+  function buildComposerMealRow() {
+    var row = document.createElement("div");
+    row.className = "composer-meal-row";
+    var typeChip = document.createElement("button");
+    typeChip.type = "button";
+    typeChip.className = "chip meal-type-chip cm-meal-type";
+    typeChip.setAttribute("data-state", "Breakfast");
+    typeChip.textContent = "Breakfast";
+    cycleChip(typeChip, MEAL_TYPES);
+    var placeField = document.createElement("input");
+    placeField.type = "text";
+    placeField.className = "cm-meal-place";
+    placeField.placeholder = "Place (e.g. Golpogriho, Room)";
+    var timeField = document.createElement("input");
+    timeField.type = "time";
+    timeField.className = "cm-meal-time";
+    var menuField = document.createElement("input");
+    menuField.type = "text";
+    menuField.className = "cm-meal-menu";
+    menuField.placeholder = "Menu (optional)";
+    var paidByChip = document.createElement("button");
+    paidByChip.type = "button";
+    paidByChip.className = "chip meal-paidby-chip cm-meal-paidby";
+    paidByChip.setAttribute("data-state", "Guest");
+    paidByChip.textContent = "Bill: Guest";
+    cycleChip(paidByChip, MEAL_PAID_BY);
+    paidByChip.addEventListener("click", function () {
+      paidByChip.textContent = "Bill: " + paidByChip.getAttribute("data-state");
+    });
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "meal-remove";
+    rm.setAttribute("aria-label", "Remove meal");
+    rm.textContent = "×";
+    rm.addEventListener("click", function () { row.remove(); });
+    row.appendChild(typeChip);
+    row.appendChild(placeField);
+    row.appendChild(timeField);
+    row.appendChild(menuField);
+    row.appendChild(paidByChip);
+    row.appendChild(rm);
+    return row;
+  }
+
+  // delegated so it works for both freshly-built cards and the seeded/served ones
+  document.getElementById("roomList").addEventListener("click", function (e) {
+    var addMealBtn = e.target.closest(".add-meal-btn");
+    if (addMealBtn) {
+      var mealsBox = addMealBtn.closest(".meals-list");
+      if (mealsBox) mealsBox.insertBefore(buildMealRow("Breakfast", "", "", "", "Guest"), addMealBtn);
+      recompute();
+      return;
+    }
+    var mealRm = e.target.closest(".meal-remove");
+    if (mealRm) {
+      var mealRow = mealRm.closest(".meal-row");
+      if (mealRow) mealRow.remove();
+      recompute();
+      return;
+    }
+    var addBtn = e.target.closest(".add-person-btn");
+    if (addBtn) {
+      var list = addBtn.closest(".reception-list");
+      if (list) list.insertBefore(buildPersonRow(""), addBtn);
+      recompute();
+      return;
+    }
+    var rm = e.target.closest(".person-remove");
+    if (rm) {
+      var person = rm.closest(".reception-person");
+      if (person) person.remove();
+      recompute();
+      return;
+    }
+    var editBtn = e.target.closest(".edit-record-btn");
+    if (editBtn) {
+      var card = editBtn.closest(".room-card");
+      if (card) {
+        var editing = card.getAttribute("data-local-editing") === "true";
+        card.setAttribute("data-local-editing", editing ? "false" : "true");
+        editBtn.textContent = editing ? "Edit record" : "Done editing";
+      }
+    }
+  });
+
+  // ---------- room card builder ----------
+  function buildRoomCard(data) {
+    var card = document.createElement("article");
+    card.className = "room-card";
+    card.setAttribute("data-local-editing", "false");
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    function wrap(labelText, node) {
+      var box = document.createElement("div");
+      var lbl = document.createElement("span");
+      lbl.className = "field-label";
+      lbl.textContent = labelText;
+      box.appendChild(lbl);
+      box.appendChild(node);
+      return box;
+    }
+    function ce(text, placeholder) {
+      var d = document.createElement("div");
+      d.setAttribute("contenteditable", "true");
+      d.setAttribute("data-placeholder", placeholder || "");
+      d.textContent = text || "";
+      return d;
+    }
+
+    var roomCell = ce(data.room, "Room #");
+    roomCell.className = "task-text";
+    var roomWrap = wrap("Room", roomCell);
+
+    var occCell = ce(data.occupant, "Vacant");
+    occCell.classList.add("occupant-field");
+    var occWrap = wrap("Occupant", occCell);
+
+    var guestsCell = ce(data.guests, "1");
+    guestsCell.classList.add("guests-field");
+    var guestsWrap = wrap("Guests", guestsCell);
+
+    var contactCell = ce(data.contact, "—");
+    contactCell.classList.add("contact-field");
+    var contactWrap = wrap("Rank / unit / contact", contactCell);
+
+    var checkinCell = document.createElement("input");
+    checkinCell.type = "date";
+    checkinCell.className = "date-cell checkin-cell";
+    checkinCell.setAttribute("data-iso", data.checkinISO || "");
+    checkinCell.value = data.checkinISO || "";
+    var checkinTimeCell = document.createElement("input");
+    checkinTimeCell.type = "time";
+    checkinTimeCell.className = "time-cell checkin-time-cell";
+    checkinTimeCell.setAttribute("data-time", data.checkinTime || "");
+    checkinTimeCell.value = data.checkinTime || "";
+    var checkinPair = document.createElement("div");
+    checkinPair.className = "datetime-pair";
+    checkinPair.appendChild(checkinCell);
+    checkinPair.appendChild(checkinTimeCell);
+    var checkinWrap = wrap("Check-in", checkinPair);
+
+    var checkoutCell = document.createElement("input");
+    checkoutCell.type = "date";
+    checkoutCell.className = "date-cell checkout-cell";
+    checkoutCell.setAttribute("data-iso", data.checkoutISO || "");
+    checkoutCell.value = data.checkoutISO || "";
+    var checkoutTimeCell = document.createElement("input");
+    checkoutTimeCell.type = "time";
+    checkoutTimeCell.className = "time-cell checkout-time-cell";
+    checkoutTimeCell.setAttribute("data-time", data.checkoutTime || "");
+    checkoutTimeCell.value = data.checkoutTime || "";
+    var checkoutPair = document.createElement("div");
+    checkoutPair.className = "datetime-pair";
+    checkoutPair.appendChild(checkoutCell);
+    checkoutPair.appendChild(checkoutTimeCell);
+    var checkoutWrap = wrap("Check-out", checkoutPair);
+
+    var statusChip = document.createElement("button");
+    statusChip.type = "button";
+    statusChip.className = "chip status-chip";
+    var rStates = ["Occupied", "Reserved", "Vacant"];
+    statusChip.setAttribute("data-state", data.status || (data.occupant ? "Occupied" : "Vacant"));
+    statusChip.textContent = statusChip.getAttribute("data-state");
+    cycleChip(statusChip, rStates);
+
+    var removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", function () {
+      card.remove();
+      recompute();
+    });
+
+    var editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-record-btn";
+    editBtn.textContent = "Edit record";
+
+    grid.appendChild(roomWrap);
+    grid.appendChild(occWrap);
+    grid.appendChild(guestsWrap);
+    grid.appendChild(contactWrap);
+    grid.appendChild(checkinWrap);
+    grid.appendChild(checkoutWrap);
+    grid.appendChild(statusChip);
+    grid.appendChild(editBtn);
+    grid.appendChild(removeBtn);
+    card.appendChild(grid);
+
+    var details = document.createElement("details");
+    details.className = "more";
+    var summary = document.createElement("summary");
+    summary.textContent = "Reception & protocol";
+    details.appendChild(summary);
+
+    function pill(labelText, checked, extraClass) {
+      var label = document.createElement("label");
+      label.className = "toggle-pill" + (extraClass ? " " + extraClass : "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!checked;
+      var span = document.createElement("span");
+      span.textContent = labelText;
+      label.appendChild(cb);
+      label.appendChild(span);
+      return label;
+    }
+    function textField(labelText, text, placeholder, extraClass) {
+      var box = document.createElement("div");
+      var lbl = document.createElement("span");
+      lbl.className = "field-label";
+      lbl.textContent = labelText;
+      var t = document.createElement("div");
+      t.className = "protocol-text" + (extraClass ? " " + extraClass : "");
+      t.setAttribute("contenteditable", "true");
+      t.setAttribute("data-placeholder", placeholder || "—");
+      t.textContent = text || "";
+      box.appendChild(lbl);
+      box.appendChild(t);
+      return box;
+    }
+
+    // order follows the reception protocol as briefed: reception party, then
+    // bouquet / fruit basket / chocolate box / mess waiter / welcome drinks /
+    // gift, then the meal sittings, then the Golpogriho session and costs.
+    details.appendChild(buildReceptionList(data.receivers));
+
+    var pGridA = document.createElement("div");
+    pGridA.className = "protocol-grid";
+    pGridA.appendChild(pill("Flower bouquet given", data.bouquetGiven, "bouquet-given-pill"));
+    pGridA.appendChild(textField("Bouquet type", data.bouquetType, "Not decided", "bouquet-type-field"));
+    pGridA.appendChild(pill("Fruit basket given", data.fruitBasketGiven));
+    pGridA.appendChild(textField("Fruit basket details", data.fruitBasketDetail, "Not decided"));
+    pGridA.appendChild(pill("Chocolate box given", data.chocolateBoxGiven));
+    pGridA.appendChild(textField("Chocolate box details", data.chocolateBoxDetail, "Not decided"));
+    pGridA.appendChild(pill("Mess waiter assigned", data.messWaiterAssigned, "mess-waiter-pill"));
+    pGridA.appendChild(textField("Assigned mess waiter/waiters", data.waiterName, "Not assigned", "waiter-name-field"));
+    pGridA.appendChild(pill("Welcome drinks arranged", data.welcomeDrinks));
+    pGridA.appendChild(textField("Welcome drinks (what)", data.welcomeDrinksDetail, "Not decided"));
+    pGridA.appendChild(pill("Gift planned", data.giftPlanned, "gift-planned-pill"));
+    pGridA.appendChild(textField("Gift (what)", data.giftWhat, "Not decided", "gift-what-field"));
+    details.appendChild(pGridA);
+
+    details.appendChild(buildMealsList(data.meals));
+
+    var pGridB = document.createElement("div");
+    pGridB.className = "protocol-grid";
+    pGridB.appendChild(pill("Session at Golpogriho", data.golpogriho));
+    pGridB.appendChild(pill("Room rent charged", data.rentCharged));
+    pGridB.appendChild(pill("Meals / other costs paid by guest", data.costsPaidByGuest));
+    details.appendChild(pGridB);
+
+    card.appendChild(details);
+
+    return card;
+  }
+
+  // ---------- composer wiring: tasks ----------
+  var taskMoreToggle = document.getElementById("taskMoreToggle");
+  var taskMoreFields = document.getElementById("taskMoreFields");
+  taskMoreToggle.addEventListener("click", function () {
+    taskMoreFields.classList.toggle("open");
+  });
+
+  function addTask() {
+    var text = document.getElementById("taskInput").value.trim();
+    if (!text) return;
+    var category = normalizeCategory(document.getElementById("taskCategory").value);
+    var data = {
+      task: text,
+      category: category,
+      givenBy: document.getElementById("taskGivenBy").value.trim(),
+      assignee: document.getElementById("taskAssignee").value.trim(),
+      deadlineISO: document.getElementById("taskDeadline").value,
+      priority: document.getElementById("taskPriority").value.trim() || "Low",
+      status: "Pending",
+      requirements: document.getElementById("taskReq").value.trim(),
+      challenges: document.getElementById("taskChal").value.trim(),
+      doubts: document.getElementById("taskDoubt").value.trim()
+    };
+    if (!["Low", "Medium", "High", "Urgent"].includes(data.priority)) data.priority = "Low";
+    var containerId = "taskList-" + categorySlug(category);
+    var container = document.getElementById(containerId) || document.getElementById("taskList-Other");
+    var emptyNote = container.querySelector(".empty-note");
+    if (emptyNote) emptyNote.remove();
+    container.appendChild(buildTaskRow(data));
+
+    document.getElementById("taskInput").value = "";
+    document.getElementById("taskCategory").value = "";
+    document.getElementById("taskGivenBy").value = "";
+    document.getElementById("taskAssignee").value = "";
+    document.getElementById("taskDeadline").value = "";
+    document.getElementById("taskPriority").value = "";
+    document.getElementById("taskReq").value = "";
+    document.getElementById("taskChal").value = "";
+    document.getElementById("taskDoubt").value = "";
+    recompute();
+  }
+  document.getElementById("taskSend").addEventListener("click", addTask);
+  document.getElementById("taskInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") addTask();
+  });
+
+  // ---------- composer wiring: personal tasks ----------
+  var personalMoreToggle = document.getElementById("personalMoreToggle");
+  var personalMoreFields = document.getElementById("personalMoreFields");
+  personalMoreToggle.addEventListener("click", function () {
+    personalMoreFields.classList.toggle("open");
+  });
+
+  function addPersonalTask() {
+    var text = document.getElementById("personalInput").value.trim();
+    if (!text) return;
+    var priority = document.getElementById("personalPriority").value.trim() || "Low";
+    if (!["Low", "Medium", "High", "Urgent"].includes(priority)) priority = "Low";
+    var data = {
+      task: text,
+      deadlineISO: document.getElementById("personalDeadline").value,
+      priority: priority,
+      status: "Pending",
+      notes: document.getElementById("personalNotes").value.trim()
+    };
+    var container = document.getElementById("personalTaskList");
+    var emptyNote = document.getElementById("personalEmpty");
+    if (emptyNote) emptyNote.remove();
+    container.appendChild(buildPersonalTaskRow(data));
+
+    document.getElementById("personalInput").value = "";
+    document.getElementById("personalDeadline").value = "";
+    document.getElementById("personalPriority").value = "";
+    document.getElementById("personalNotes").value = "";
+    recompute();
+  }
+  document.getElementById("personalSend").addEventListener("click", addPersonalTask);
+  document.getElementById("personalInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") addPersonalTask();
+  });
+
+  // ---------- composer wiring: rooms ----------
+  var roomMoreToggle = document.getElementById("roomMoreToggle");
+  var roomMoreFields = document.getElementById("roomMoreFields");
+  roomMoreToggle.addEventListener("click", function () {
+    roomMoreFields.classList.toggle("open");
+  });
+
+  function findRoomCardByName(name) {
+    var found = null;
+    document.querySelectorAll("#roomList .room-card").forEach(function (card) {
+      var nameEl = card.querySelector(".task-text");
+      if (nameEl && nameEl.textContent.trim().toLowerCase() === name.trim().toLowerCase()) found = card;
+    });
+    return found;
+  }
+
+  // Jumps the composer into "allot this room" mode — called from a room-board
+  // click. A vacant box adds itself to the multi-select (additive, so several
+  // board clicks build up one guest's room list); "+ Add room" primes the
+  // new-room name field instead.
+  function startRoomAllotment(name) {
+    var multiSelect = document.getElementById("roomMultiSelect");
+    var input = document.getElementById("roomInput");
+    if (name === "__new__") {
+      input.value = "";
+      input.focus();
+    } else if (multiSelect) {
+      Array.prototype.forEach.call(multiSelect.options, function (o) {
+        if (o.value === name) o.selected = true;
+      });
+    }
+    roomMoreFields.classList.add("open");
+    document.getElementById("roomOccupant").closest(".composer").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("roomOccupant").focus();
+  }
+
+  document.getElementById("roomAddMealBtn").addEventListener("click", function () {
+    document.getElementById("roomMealRows").appendChild(buildComposerMealRow());
+  });
+
+  // Allots (or updates) ONE room with a shared set of guest details — called
+  // once per selected room so one guest can be checked into several rooms
+  // (or a new room, or several new rooms) in a single "Allot / save".
+  function applyAllotment(room, d) {
+    var existing = findRoomCardByName(room);
+    if (existing) {
+      if (d.occupant) existing.querySelector(".occupant-field").textContent = d.occupant;
+      if (d.guests) existing.querySelector(".guests-field").textContent = d.guests;
+      if (d.contact) existing.querySelector(".contact-field").textContent = d.contact;
+      var checkinEl = existing.querySelector(".checkin-cell");
+      if (d.checkinISO && checkinEl) { checkinEl.value = d.checkinISO; checkinEl.setAttribute("data-iso", d.checkinISO); }
+      var checkoutEl = existing.querySelector(".checkout-cell");
+      if (d.checkoutISO && checkoutEl) { checkoutEl.value = d.checkoutISO; checkoutEl.setAttribute("data-iso", d.checkoutISO); }
+      var checkinTimeEl = existing.querySelector(".checkin-time-cell");
+      if (d.checkinTime && checkinTimeEl) { checkinTimeEl.value = d.checkinTime; checkinTimeEl.setAttribute("data-time", d.checkinTime); }
+      var checkoutTimeEl = existing.querySelector(".checkout-time-cell");
+      if (d.checkoutTime && checkoutTimeEl) { checkoutTimeEl.value = d.checkoutTime; checkoutTimeEl.setAttribute("data-time", d.checkoutTime); }
+      var chip = existing.querySelector(".status-chip");
+      if (chip && d.occupant) { chip.setAttribute("data-state", "Occupied"); chip.textContent = "Occupied"; }
+      var receptionList = existing.querySelector(".reception-list");
+      if (receptionList) {
+        var addPersonBtn = receptionList.querySelector(".add-person-btn");
+        d.receivers.forEach(function (n) { receptionList.insertBefore(buildPersonRow(n), addPersonBtn); });
+      }
+      if (d.waiter) {
+        var waiterField = existing.querySelector(".waiter-name-field");
+        if (waiterField) waiterField.textContent = d.waiter;
+        var waiterPill = existing.querySelector(".mess-waiter-pill input[type=checkbox]");
+        if (waiterPill) waiterPill.checked = true;
+      }
+      var mealsList = existing.querySelector(".meals-list");
+      if (mealsList && d.meals.length) {
+        var addMealBtnEl = mealsList.querySelector(".add-meal-btn");
+        d.meals.forEach(function (m) { mealsList.insertBefore(buildMealRow(m.type, m.place, m.time, m.menu, m.paidBy), addMealBtnEl); });
+      }
+      if (d.giftWhat) {
+        var giftField = existing.querySelector(".gift-what-field");
+        if (giftField) giftField.textContent = d.giftWhat;
+        var giftPill = existing.querySelector(".gift-planned-pill input[type=checkbox]");
+        if (giftPill) giftPill.checked = true;
+      }
+      if (d.bouquetType) {
+        var bouquetField = existing.querySelector(".bouquet-type-field");
+        if (bouquetField) bouquetField.textContent = d.bouquetType;
+        var bouquetPill = existing.querySelector(".bouquet-given-pill input[type=checkbox]");
+        if (bouquetPill) bouquetPill.checked = true;
+      }
+    } else {
+      var data = {
+        room: room,
+        occupant: d.occupant,
+        guests: d.guests,
+        contact: d.contact,
+        checkinISO: d.checkinISO,
+        checkoutISO: d.checkoutISO,
+        checkinTime: d.checkinTime,
+        checkoutTime: d.checkoutTime,
+        status: d.occupant ? "Occupied" : "Vacant",
+        receivers: d.receivers,
+        waiterName: d.waiter,
+        messWaiterAssigned: !!d.waiter,
+        meals: d.meals,
+        giftWhat: d.giftWhat,
+        bouquetType: d.bouquetType,
+        giftPlanned: !!d.giftWhat,
+        bouquetGiven: !!d.bouquetType,
+        rentCharged: false,
+        costsPaidByGuest: false
+      };
+      var emptyNote = document.getElementById("roomEmpty");
+      if (emptyNote) emptyNote.remove();
+      document.getElementById("roomList").appendChild(buildRoomCard(data));
+    }
+  }
+
+  function addRoom() {
+    var occupant = document.getElementById("roomOccupant").value.trim();
+    var guests = document.getElementById("roomGuests").value.trim();
+    var contact = document.getElementById("roomContact").value.trim();
+    var checkinISO = document.getElementById("roomCheckin").value;
+    var checkoutISO = document.getElementById("roomCheckout").value;
+    var checkinTime = document.getElementById("roomCheckinTime").value;
+    var checkoutTime = document.getElementById("roomCheckoutTime").value;
+    var receivers = document.getElementById("roomReceiver").value.split(",")
+      .map(function (n) { return n.trim(); })
+      .filter(function (n) { return n; });
+    var waiter = document.getElementById("roomWaiter").value.trim();
+    var giftWhat = document.getElementById("roomGift").value.trim();
+    var bouquetType = document.getElementById("roomBouquet").value.trim();
+    var meals = Array.prototype.map.call(document.querySelectorAll("#roomMealRows .composer-meal-row"), function (r) {
+      return {
+        type: r.querySelector(".cm-meal-type").getAttribute("data-state") || "Breakfast",
+        place: r.querySelector(".cm-meal-place").value.trim(),
+        time: r.querySelector(".cm-meal-time").value,
+        menu: r.querySelector(".cm-meal-menu").value.trim(),
+        paidBy: r.querySelector(".cm-meal-paidby").getAttribute("data-state") || "Guest"
+      };
+    });
+
+    var multiSelect = document.getElementById("roomMultiSelect");
+    var selectedRooms = multiSelect
+      ? Array.prototype.filter.call(multiSelect.options, function (o) { return o.selected; }).map(function (o) { return o.value; })
+      : [];
+    var newRoomName = document.getElementById("roomInput").value.trim();
+    var roomsToAllot = selectedRooms.slice();
+    if (newRoomName && roomsToAllot.indexOf(newRoomName) === -1) roomsToAllot.push(newRoomName);
+    if (!roomsToAllot.length) return;
+
+    roomsToAllot.forEach(function (room) {
+      applyAllotment(room, {
+        occupant: occupant, guests: guests, contact: contact,
+        checkinISO: checkinISO, checkoutISO: checkoutISO,
+        checkinTime: checkinTime, checkoutTime: checkoutTime,
+        receivers: receivers.slice(), waiter: waiter,
+        meals: meals.map(function (m) { return { type: m.type, place: m.place, time: m.time, menu: m.menu, paidBy: m.paidBy }; }),
+        giftWhat: giftWhat, bouquetType: bouquetType
+      });
+    });
+
+    document.getElementById("roomInput").value = "";
+    document.getElementById("roomOccupant").value = "";
+    document.getElementById("roomGuests").value = "";
+    document.getElementById("roomContact").value = "";
+    document.getElementById("roomCheckin").value = "";
+    document.getElementById("roomCheckout").value = "";
+    document.getElementById("roomCheckinTime").value = "";
+    document.getElementById("roomCheckoutTime").value = "";
+    document.getElementById("roomReceiver").value = "";
+    document.getElementById("roomWaiter").value = "";
+    document.getElementById("roomGift").value = "";
+    document.getElementById("roomBouquet").value = "";
+    if (multiSelect) Array.prototype.forEach.call(multiSelect.options, function (o) { o.selected = false; });
+    document.getElementById("roomMealRows").innerHTML = "";
+    recompute();
+  }
+  document.getElementById("roomSend").addEventListener("click", addRoom);
+  document.getElementById("roomInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") addRoom();
+  });
+
+  // ---------- wire pre-rendered room records (the seeded VIP/Room cards, or any served from a prior save) ----------
+  document.querySelectorAll("#roomList .room-card").forEach(function (card) {
+    var chip = card.querySelector(".status-chip");
+    if (chip) cycleChip(chip, ["Occupied", "Reserved", "Vacant"]);
+    var rm = card.querySelector(".remove-btn");
+    if (rm) {
+      rm.addEventListener("click", function () {
+        card.remove();
+        recompute();
+      });
+    }
+  });
+
+  var TASK_CONTAINERS = [
+    { key: "Bungalow", id: "taskList-Bungalow", emptyText: "No Bungalow tasks yet." },
+    { key: "Mess", id: "taskList-Mess", emptyText: "No Mess tasks yet." },
+    { key: "AQBranch", id: "taskList-AQBranch", emptyText: "No AQ Branch tasks yet." },
+    { key: "Other", id: "taskList-Other", emptyText: "No other tasks yet." },
+    { key: "Completed", id: "taskList-Completed", emptyText: "Nothing completed yet." }
+  ];
+
+  // ---------- task sort (local per viewer — see the sort-row's artifact-local wrapper) ----------
+  var currentTaskSort = "added";
+  document.getElementById("taskSort").addEventListener("change", function () {
+    currentTaskSort = this.value;
+    recompute();
+  });
+  var PRIORITY_ORDER = { Urgent: 0, High: 1, Medium: 2, Low: 3 };
+  function taskSortValue(row, mode) {
+    if (mode === "deadline") {
+      var dc = row.querySelector(".date-cell");
+      var iso = dc ? dc.getAttribute("data-iso") : "";
+      return iso || "9999-99-99";
+    }
+    if (mode === "priority") {
+      var chip = row.querySelector(".priority-chip");
+      var p = chip ? chip.getAttribute("data-state") : "Low";
+      return PRIORITY_ORDER.hasOwnProperty(p) ? PRIORITY_ORDER[p] : 9;
+    }
+    if (mode === "givenBy") {
+      var g = row.querySelector(".given-by-field");
+      return (g ? g.textContent.trim().toLowerCase() : "") || "￿";
+    }
+    return null;
+  }
+  function applySort() {
+    if (currentTaskSort === "added") return;
+    TASK_CONTAINERS.forEach(function (cfg) {
+      var container = document.getElementById(cfg.id);
+      if (!container) return;
+      var rows = Array.prototype.slice.call(container.querySelectorAll(".task-row"));
+      rows.sort(function (a, b) {
+        var va = taskSortValue(a, currentTaskSort);
+        var vb = taskSortValue(b, currentTaskSort);
+        if (va < vb) return -1;
+        if (va > vb) return 1;
+        return 0;
+      });
+      rows.forEach(function (r) { container.appendChild(r); });
+    });
+  }
+
+  // ---------- recompute stats + overdue flags (runs for every viewer, from shared data already in the DOM) ----------
+  function recompute() {
+    var today = todayISO();
+    var nowHM = nowHHMM();
+
+    var taskRows = document.querySelectorAll("#panel-tasks .task-row");
+    var pending = 0, overdue = 0;
+    taskRows.forEach(function (row) {
+      var statusChip = row.querySelector(".status-chip");
+      var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
+      var deadlineCell = row.querySelector(".date-cell");
+      var iso = deadlineCell ? deadlineCell.getAttribute("data-iso") : "";
+      // fall back: re-derive iso from visible text is unreliable, so also accept a data-iso we keep in sync on edit
+      var isOverdue = status !== "Done" && iso && iso < today;
+      row.classList.toggle("overdue", !!isOverdue);
+      if (isOverdue) overdue++;
+      if (status !== "Done") pending++;
+    });
+
+    TASK_CONTAINERS.forEach(function (cfg) {
+      var container = document.getElementById(cfg.id);
+      if (!container) return;
+      var rows = container.querySelectorAll(".task-row");
+      var countEl = document.getElementById("count-" + cfg.key);
+      if (countEl) countEl.textContent = rows.length;
+      var existingEmpty = container.querySelector(".empty-note");
+      if (!rows.length && !existingEmpty) {
+        var p = document.createElement("p");
+        p.className = "empty-note";
+        p.setAttribute("data-empty-for", cfg.key);
+        p.textContent = cfg.emptyText;
+        container.appendChild(p);
+      } else if (rows.length && existingEmpty) {
+        existingEmpty.remove();
+      }
+    });
+
+    applySort();
+
+    var personalRows = document.querySelectorAll("#personalTaskList .task-row");
+    personalRows.forEach(function (row) {
+      var statusChip = row.querySelector(".status-chip");
+      var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
+      var deadlineCell = row.querySelector(".date-cell");
+      var iso = deadlineCell ? deadlineCell.getAttribute("data-iso") : "";
+      row.classList.toggle("overdue", !!(status !== "Done" && iso && iso < today));
+    });
+    var personalEmptyNote = document.getElementById("personalEmpty");
+    if (!personalRows.length && !personalEmptyNote) {
+      var pp = document.createElement("p");
+      pp.className = "empty-note";
+      pp.id = "personalEmpty";
+      pp.textContent = "No personal tasks yet.";
+      document.getElementById("personalTaskList").appendChild(pp);
+    } else if (personalRows.length && personalEmptyNote) {
+      personalEmptyNote.remove();
+    }
+
+    var roomCards = document.querySelectorAll("#roomList .room-card");
+    var occupied = 0, reserved = 0, vacant = 0;
+    var boardEntries = [];
+    roomCards.forEach(function (card) {
+      var chip = card.querySelector(".status-chip");
+      var occupantEl = card.querySelector(".occupant-field");
+      var occupantName = occupantEl ? occupantEl.textContent.trim() : "";
+      var checkinInput = card.querySelector(".checkin-cell");
+      var checkoutInput = card.querySelector(".checkout-cell");
+      var checkinTimeInput = card.querySelector(".checkin-time-cell");
+      var checkoutTimeInput = card.querySelector(".checkout-time-cell");
+      var checkinISO = checkinInput ? checkinInput.getAttribute("data-iso") : "";
+      var checkoutISO = checkoutInput ? checkoutInput.getAttribute("data-iso") : "";
+      var checkinTime = checkinTimeInput ? checkinTimeInput.getAttribute("data-time") : "";
+      var checkoutTime = checkoutTimeInput ? checkoutTimeInput.getAttribute("data-time") : "";
+      // status follows check-in/check-out date+time automatically:
+      //  - Reserved (yellow): a guest is allotted but the check-in moment hasn't arrived yet
+      //  - Occupied (red): check-in has arrived and check-out hasn't passed
+      //  - Vacant (green): no guest allotted, or check-out has already passed
+      var checkinArrived = false;
+      if (checkinISO) {
+        if (checkinISO < today) checkinArrived = true;
+        else if (checkinISO === today) checkinArrived = !checkinTime || checkinTime <= nowHM;
+      }
+      var checkoutPassed = false;
+      if (checkoutISO) {
+        if (checkoutISO < today) checkoutPassed = true;
+        else if (checkoutISO === today) checkoutPassed = !!checkoutTime && checkoutTime < nowHM;
+      }
+      if (chip) {
+        var derived;
+        if (occupantName && checkinISO) {
+          derived = !checkinArrived ? "Reserved" : (checkoutPassed ? "Vacant" : "Occupied");
+        } else {
+          derived = "Vacant";
+        }
+        if (chip.getAttribute("data-state") !== derived) {
+          chip.setAttribute("data-state", derived);
+          chip.textContent = derived;
+        }
+      }
+      var status = chip ? chip.getAttribute("data-state") : "Vacant";
+      if (status === "Occupied") occupied++;
+      else if (status === "Reserved") reserved++;
+      else vacant++;
+      var nameEl = card.querySelector(".task-text");
+      boardEntries.push({
+        name: (nameEl && nameEl.textContent.trim()) || "Room",
+        status: status,
+        card: card
+      });
+    });
+
+    // computed summary board — local per viewer, rebuilt wholesale each time (see <artifact-local> on #roomBoard)
+    var boardEl = document.getElementById("roomBoard");
+    if (boardEl) {
+      boardEl.innerHTML = "";
+      boardEntries.forEach(function (entry) {
+        var box = document.createElement("button");
+        box.type = "button";
+        var stateClass = entry.status === "Occupied" ? "is-occupied" : (entry.status === "Reserved" ? "is-reserved" : "is-vacant");
+        box.className = "room-box " + stateClass;
+        box.textContent = entry.name;
+        box.addEventListener("click", function () {
+          if (entry.status === "Vacant") {
+            startRoomAllotment(entry.name);
+          } else {
+            var details = entry.card.querySelector("details.more");
+            if (details) details.open = true;
+            entry.card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        boardEl.appendChild(box);
+      });
+      var addTile = document.createElement("button");
+      addTile.type = "button";
+      addTile.className = "room-box is-add";
+      addTile.textContent = "+ Add room";
+      addTile.addEventListener("click", function () { startRoomAllotment("__new__"); });
+      boardEl.appendChild(addTile);
+    }
+
+    // vacant-room multi-select in the composer — preserve whatever's currently
+    // checked so picking rooms across several recomputes (e.g. board clicks) sticks
+    var multiSelect = document.getElementById("roomMultiSelect");
+    if (multiSelect) {
+      var keepSelected = Array.prototype.filter.call(multiSelect.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
+      multiSelect.innerHTML = "";
+      boardEntries.filter(function (e) { return e.status === "Vacant"; }).forEach(function (e) {
+        var opt = document.createElement("option");
+        opt.value = e.name;
+        opt.textContent = e.name;
+        if (keepSelected.indexOf(e.name) !== -1) opt.selected = true;
+        multiSelect.appendChild(opt);
+      });
+    }
+
+    document.getElementById("statPending").textContent = pending;
+    document.getElementById("statOverdue").textContent = overdue;
+    document.getElementById("statOccupied").textContent = occupied;
+    document.getElementById("statReserved").textContent = reserved;
+    document.getElementById("statVacant").textContent = vacant;
+
+    var roomListEl = document.getElementById("roomList");
+    if (!roomCards.length && !document.getElementById("roomEmpty")) {
+      var p2 = document.createElement("p");
+      p2.className = "empty-note";
+      p2.id = "roomEmpty";
+      p2.textContent = "No room records yet — add the first one above.";
+      roomListEl.appendChild(p2);
+    }
+  }
+
+  // date pickers (deadline / check-in / check-out) write their value into data-iso on change,
+  // since that attribute — not the raw input value — is what overdue/occupied math and the
+  // scheduled check-in (reading the raw page) both key off. Check-in/out time pickers mirror
+  // their value into data-time the same way, for the same reason.
+  document.addEventListener("change", function (e) {
+    if (!e.target || !e.target.classList) return;
+    if (e.target.classList.contains("date-cell")) {
+      e.target.setAttribute("data-iso", e.target.value || "");
+      recompute();
+    } else if (e.target.classList.contains("time-cell")) {
+      e.target.setAttribute("data-time", e.target.value || "");
+      recompute();
+    }
+  });
+
+  // ---------- voice dictation ----------
+  // Browser speech-to-text only: the recognizer transcribes in whichever
+  // language is selected (English or Bangla) and drops the words straight
+  // into the field. There's no on-device Bangla→English translation here —
+  // this artifact can't call an outside translation service — so a Bangla
+  // dictation lands as Bangla script, ready to hand-correct/retype in
+  // English if that's what the record needs.
+  var voiceLang = "en-US";
+  document.querySelectorAll("#voiceLangToggle .lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      voiceLang = btn.getAttribute("data-lang");
+      document.querySelectorAll("#voiceLangToggle .lang-btn").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+    });
+  });
+
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function attachMic(btn, targetInput) {
+    if (!btn || !targetInput) return;
+    if (!SpeechRecognitionCtor) {
+      btn.setAttribute("hidden", "hidden");
+      return;
+    }
+    var recognition = null;
+    var listening = false;
+    btn.addEventListener("click", function () {
+      if (listening) {
+        if (recognition) recognition.stop();
+        return;
+      }
+      recognition = new SpeechRecognitionCtor();
+      recognition.lang = voiceLang;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = function () {
+        listening = true;
+        btn.classList.add("listening");
+      };
+      recognition.onresult = function (e) {
+        var transcript = e.results[0][0].transcript.trim();
+        if (!transcript) return;
+        var existing = targetInput.value ? targetInput.value.trim() + " " : "";
+        targetInput.value = existing + transcript;
+        targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+        targetInput.dispatchEvent(new Event("change", { bubbles: true }));
+        targetInput.focus();
+      };
+      recognition.onerror = function () {
+        listening = false;
+        btn.classList.remove("listening");
+      };
+      recognition.onend = function () {
+        listening = false;
+        btn.classList.remove("listening");
+      };
+      recognition.start();
+    });
+  }
+  attachMic(document.getElementById("taskMic"), document.getElementById("taskInput"));
+  attachMic(document.getElementById("personalMic"), document.getElementById("personalInput"));
+  attachMic(document.getElementById("roomOccupantMic"), document.getElementById("roomOccupant"));
+  attachMic(document.getElementById("roomContactMic"), document.getElementById("roomContact"));
+
+  document.addEventListener("claude:edit", recompute);
+  document.addEventListener("DOMContentLoaded", recompute);
+  recompute();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
