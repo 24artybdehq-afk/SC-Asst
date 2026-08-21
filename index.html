@@ -141,55 +141,6 @@
     font-size: 1.05rem;
     font-weight: 600;
   }
-  .voice-lang-toggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    color: var(--ink-dim);
-  }
-  .voice-lang-toggle .field-label { margin: 0; }
-  .lang-btn {
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    color: var(--ink-dim);
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-  .lang-btn.active { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-  .mic-btn {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    color: var(--ink-dim);
-    font-size: 1.05rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .mic-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .mic-btn[hidden] { display: none; }
-  .mic-btn.listening {
-    background: var(--danger-soft);
-    color: var(--danger);
-    border-color: var(--danger);
-    animation: mic-pulse 1.2s ease-in-out infinite;
-  }
-  @keyframes mic-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(161,63,46,0.35); }
-    50% { box-shadow: 0 0 0 8px rgba(161,63,46,0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mic-btn.listening { animation: none; }
-  }
-  .field-with-mic { display: flex; gap: 6px; align-items: center; }
-  .field-with-mic input { flex: 1; min-width: 0; }
 
   .stats {
     display: grid;
@@ -292,16 +243,57 @@
     margin-top: 10px;
   }
   .room-select-row .field-label { margin: 0; }
-  select.room-multiselect {
+
+  /* Checkbox dropdown for picking one or more vacant rooms — a button that
+     reveals a checklist panel, instead of a native multi-select listbox. */
+  .room-multiselect-wrap { position: relative; }
+  .room-multiselect-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     border: 1px solid var(--line);
     background: var(--surface-2);
-    border-radius: 8px;
-    padding: 6px 8px;
-    font-size: 0.86rem;
     color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.86rem;
+    font-family: inherit;
     min-width: 170px;
     max-width: 280px;
+    justify-content: space-between;
   }
+  .room-multiselect-trigger:hover { border-color: var(--accent); }
+  .room-multiselect-wrap[data-local-open="true"] .room-multiselect-trigger { border-color: var(--accent); }
+  .rms-chevron { color: var(--ink-dim); font-size: 0.75em; transition: transform 0.15s ease; }
+  .room-multiselect-wrap[data-local-open="true"] .rms-chevron { transform: rotate(180deg); }
+  .room-multiselect-panel {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 200px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 6px;
+  }
+  .room-multiselect-wrap[data-local-open="true"] .room-multiselect-panel { display: block; }
+  .rms-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .rms-option:hover { background: var(--surface-2); }
+  .rms-option input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .rms-empty { padding: 8px; font-size: 0.82rem; color: var(--ink-dim); }
   input.new-room-input {
     border: 1px solid var(--line);
     background: var(--surface-2);
@@ -422,9 +414,56 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     box-shadow: var(--shadow);
+  }
+  .task-row { padding: 12px 14px; }
+  .task-row.overdue { border-color: var(--danger); }
+
+  /* Room cards are collapsible <details> — a compact summary row (room,
+     occupant, status) is always visible; the editable grid and reception/
+     protocol sections only render once the card is opened. */
+  .room-card { padding: 0; }
+  .room-card > summary.room-card-summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     padding: 12px 14px;
   }
-  .task-row.overdue { border-color: var(--danger); }
+  .room-card > summary.room-card-summary::-webkit-details-marker { display: none; }
+  .room-card > summary .rcs-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+  .room-card > summary .rcs-room {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .room-card > summary .rcs-occupant {
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .room-card > summary .rcs-chevron {
+    color: var(--ink-dim);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .room-card[open] > summary .rcs-chevron { transform: rotate(90deg); }
+  .room-card[open] > summary.room-card-summary {
+    border-bottom: 1px solid var(--line);
+  }
+  .room-card > .grid { padding: 14px; }
+  .room-card > details.more { margin: 0 14px 14px; }
 
   .task-row .grid {
     display: grid;
@@ -494,6 +533,89 @@
   :root:not([data-theme="light"]) input[type="time"].time-cell::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
   :root[data-theme="dark"] input[type="date"].date-cell::-webkit-calendar-picker-indicator,
   :root[data-theme="dark"] input[type="time"].time-cell::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+
+  /* Tap-to-pick time widget — three scrollable columns (hour / minute /
+     AM-PM) instead of a native time input, which on many phones renders as
+     a typed/segmented field rather than an actual picker. */
+  .time-picker { position: relative; display: inline-block; }
+  button.time-picker-trigger {
+    border: none;
+    border-bottom: 1px dashed var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-family: "JetBrains Mono", monospace;
+    padding: 3px 20px 3px 2px;
+    max-width: 128px;
+    text-align: left;
+    position: relative;
+    white-space: nowrap;
+  }
+  button.time-picker-trigger:empty::before,
+  button.time-picker-trigger[data-time=""]::before {
+    content: "Set time";
+    color: var(--ink-dim);
+    opacity: 0.75;
+  }
+  button.time-picker-trigger::after {
+    content: "🕐";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85em;
+    opacity: 0.6;
+  }
+  button.time-picker-trigger:hover { border-bottom-color: var(--accent); }
+  .time-picker[data-local-open="true"] .time-picker-trigger { border-bottom-color: var(--accent); }
+  .time-picker-panel {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 4px);
+    left: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    width: 190px;
+  }
+  .time-picker[data-local-open="true"] .time-picker-panel { display: block; }
+  .tp-cols { display: flex; gap: 4px; }
+  .tp-col {
+    flex: 1;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    scroll-snap-type: y proximity;
+  }
+  .tp-col button {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    padding: 5px 0;
+    border-radius: 5px;
+    text-align: center;
+    scroll-snap-align: start;
+  }
+  .tp-col button:hover { background: var(--surface-2); }
+  .tp-col button.tp-selected { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .tp-actions { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .tp-actions button {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-dim);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .tp-actions .tp-done { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 
   .field-label {
     display: block;
@@ -567,6 +689,16 @@
     margin-top: 10px;
   }
   @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+  .assigned-when-field {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
   .note-field {
     background: var(--surface-2);
     border-radius: 8px;
@@ -651,7 +783,7 @@
   .chip.meal-type-chip { background: var(--surface-2); color: var(--ink-dim); border: 1px solid var(--line); }
   .chip.meal-paidby-chip { background: var(--surface-2); color: var(--ink-dim); border: 1px solid var(--line); }
   .chip.meal-paidby-chip[data-state="Guest"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-  .chip.meal-paidby-chip[data-state="Bde HQ"] { background: var(--brass-soft); color: var(--brass); border-color: transparent; }
+  .chip.meal-paidby-chip[data-state="Personal"] { background: var(--brass-soft); color: var(--brass); border-color: transparent; }
   .meal-remove {
     background: none;
     border: 1px solid var(--line);
@@ -723,12 +855,29 @@
     padding: 14px 6px;
     text-align: center;
     font-family: "Barlow Condensed", sans-serif;
+    line-height: 1.2;
+    transition: transform 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .room-box-name {
     font-size: 0.95rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    line-height: 1.2;
-    transition: transform 0.1s ease;
+  }
+  .room-box-occupant {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    opacity: 0.9;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .room-box:hover { transform: translateY(-1px); }
   .room-box.is-occupied { background: var(--danger); color: var(--accent-ink); }
@@ -762,11 +911,6 @@
     <div class="title-block">
       <h1>Staff Capt Asst</h1>
       <p>My virtual assistant</p>
-    </div>
-    <div class="voice-lang-toggle" id="voiceLangToggle" artifact-local>
-      <span class="field-label">Voice input</span>
-      <button type="button" class="lang-btn active" data-lang="en-US">EN</button>
-      <button type="button" class="lang-btn" data-lang="bn-BD">বাংলা</button>
     </div>
     <div class="clock">
       <span class="day" id="clockDay">—</span>
@@ -808,7 +952,6 @@
     <div class="composer" artifact-local>
       <div class="row1">
         <input type="text" class="main-input" id="taskInput" placeholder="New task?">
-        <button type="button" class="mic-btn" id="taskMic" title="Dictate task by voice" aria-label="Dictate task by voice">🎤</button>
         <button type="button" class="send-btn" id="taskSend">Add task</button>
       </div>
       <button type="button" class="more-toggle" id="taskMoreToggle">+ segment, deadline, priority, assignee, notes</button>
@@ -827,6 +970,10 @@
         <div>
           <label>Assigned to</label>
           <input type="text" id="taskAssignee" placeholder="Who's executing it">
+        </div>
+        <div>
+          <label>Assigned when?</label>
+          <input type="datetime-local" id="taskAssignedWhen">
         </div>
         <div>
           <label>Deadline</label>
@@ -904,7 +1051,6 @@
     <div class="composer" artifact-local>
       <div class="row1">
         <input type="text" class="main-input" id="personalInput" placeholder="New personal task?">
-        <button type="button" class="mic-btn" id="personalMic" title="Dictate task by voice" aria-label="Dictate task by voice">🎤</button>
         <button type="button" class="send-btn" id="personalSend">Add task</button>
       </div>
       <button type="button" class="more-toggle" id="personalMoreToggle">+ deadline, priority, notes</button>
@@ -934,36 +1080,44 @@
     <div class="composer" artifact-local>
       <div class="row1">
         <input type="text" class="main-input" id="roomOccupant" placeholder="Occupant name — leave blank for vacant">
-        <button type="button" class="mic-btn" id="roomOccupantMic" title="Dictate occupant name by voice" aria-label="Dictate occupant name by voice">🎤</button>
-        <input type="number" class="guests-input" id="roomGuests" min="1" placeholder="Guests">
+        <input type="number" class="guests-input" id="roomGuests" min="1" placeholder="No of Guests">
         <button type="button" class="send-btn" id="roomSend">Allot / save</button>
       </div>
       <div class="room-select-row">
         <span class="field-label">Room(s) — select one or more</span>
-        <select multiple id="roomMultiSelect" class="room-multiselect" size="4"></select>
+        <div class="room-multiselect-wrap" id="roomMultiSelectWrap" data-local-open="false">
+          <button type="button" class="room-multiselect-trigger" id="roomMultiSelectTrigger">
+            <span id="roomMultiSelectLabel">Select room(s)</span>
+            <span class="rms-chevron">▾</span>
+          </button>
+          <div class="room-multiselect-panel" id="roomMultiSelectPanel"></div>
+        </div>
         <input type="text" class="new-room-input" id="roomInput" placeholder="+ New room name">
       </div>
       <button type="button" class="more-toggle" id="roomMoreToggle">+ contact, dates &amp; times, reception, mess waiter, meals, gifts</button>
       <div class="more-fields" id="roomMoreFields">
         <div>
           <label>Rank / unit / contact</label>
-          <div class="field-with-mic">
-            <input type="text" id="roomContact">
-            <button type="button" class="mic-btn" id="roomContactMic" title="Dictate by voice" aria-label="Dictate contact by voice">🎤</button>
-          </div>
+          <input type="text" id="roomContact">
         </div>
         <div>
           <label>Check-in</label>
           <div class="field-row-inline">
             <input type="date" id="roomCheckin">
-            <input type="time" id="roomCheckinTime">
+            <div class="time-picker" id="roomCheckinTime" data-local-open="false">
+              <button type="button" class="time-picker-trigger" data-time=""></button>
+              <div class="time-picker-panel" artifact-local></div>
+            </div>
           </div>
         </div>
         <div>
           <label>Check-out</label>
           <div class="field-row-inline">
             <input type="date" id="roomCheckout">
-            <input type="time" id="roomCheckoutTime">
+            <div class="time-picker" id="roomCheckoutTime" data-local-open="false">
+              <button type="button" class="time-picker-trigger" data-time=""></button>
+              <div class="time-picker-panel" artifact-local></div>
+            </div>
           </div>
         </div>
         <div>
@@ -993,14 +1147,19 @@
     <div class="room-board" id="roomBoard" artifact-local></div>
 
     <div class="list" id="roomList">
-      <article class="room-card" data-local-editing="false">
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">VIP 1</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 1</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1015,18 +1174,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1036,23 +1195,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">VIP 2</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 2</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1067,18 +1231,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1088,23 +1252,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">Room 1</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 1</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1119,18 +1288,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1140,23 +1309,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">Room 2</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 2</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1171,18 +1345,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1192,23 +1366,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">Room 3</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 3</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1223,18 +1402,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1244,23 +1423,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">Room 4</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 4</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1275,18 +1459,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1296,23 +1480,28 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
-      <article class="room-card" data-local-editing="false">
+      </details>
+      <details class="room-card" data-local-editing="false">
+        <summary class="room-card-summary">
+          <span class="rcs-left"><span class="rcs-room">Room 5</span><span class="rcs-occupant">Vacant</span></span>
+          <span class="chip rcs-status" data-state="Vacant">Vacant</span>
+          <span class="rcs-chevron">▸</span>
+        </summary>
         <div class="grid">
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 5</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
           <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
-          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><input type="time" class="time-cell checkin-time-cell" data-time=""></div></div>
-          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><input type="time" class="time-cell checkout-time-cell" data-time=""></div></div>
+          <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
+          <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
           <button type="button" class="remove-btn">Remove</button>
@@ -1327,18 +1516,18 @@
             <label class="toggle-pill bouquet-given-pill"><input type="checkbox">
 <span>Flower bouquet given</span></label>
             <div><span class="field-label">Bouquet type</span><div class="protocol-text bouquet-type-field" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill fruit-basket-pill"><input type="checkbox">
 <span>Fruit basket given</span></label>
-            <div><span class="field-label">Fruit basket details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <div><span class="field-label">Fruit basket details</span><div class="protocol-text fruit-basket-field" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <label class="toggle-pill chocolate-box-pill"><input type="checkbox">
 <span>Chocolate box given</span></label>
-            <div><span class="field-label">Chocolate box details</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Chocolate box details</span><div class="protocol-text chocolate-box-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill mess-waiter-pill"><input type="checkbox">
 <span>Mess waiter assigned</span></label>
             <div><span class="field-label">Assigned mess waiter/waiters</span><div class="protocol-text waiter-name-field" contenteditable="true" data-placeholder="Not assigned"></div></div>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill welcome-drinks-pill"><input type="checkbox">
 <span>Welcome drinks arranged</span></label>
-            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text" contenteditable="true" data-placeholder="Not decided"></div></div>
+            <div><span class="field-label">Welcome drinks (what)</span><div class="protocol-text welcome-drinks-field" contenteditable="true" data-placeholder="Not decided"></div></div>
             <label class="toggle-pill gift-planned-pill"><input type="checkbox">
 <span>Gift planned</span></label>
             <div><span class="field-label">Gift (what)</span><div class="protocol-text gift-what-field" contenteditable="true" data-placeholder="Not decided"></div></div>
@@ -1348,15 +1537,15 @@
             <button type="button" class="add-meal-btn">+ Add meal</button>
           </div>
           <div class="protocol-grid">
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill golpogriho-pill"><input type="checkbox">
 <span>Session at Golpogriho</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill rent-charged-pill"><input type="checkbox">
 <span>Room rent charged</span></label>
-            <label class="toggle-pill"><input type="checkbox">
+            <label class="toggle-pill costs-paid-pill"><input type="checkbox">
 <span>Meals / other costs paid by guest</span></label>
           </div>
         </details>
-      </article>
+      </details>
     </div>
   </section>
 
@@ -1485,6 +1674,7 @@
 
     var assigneeCell = ce("", data.assignee, "Unassigned");
     assigneeCell.classList.remove("task-text");
+    assigneeCell.classList.add("assignee-field");
     var assigneeWrap = wrap("Assigned to", assigneeCell);
 
     var deadlineCell = document.createElement("input");
@@ -1560,11 +1750,27 @@
     var details = document.createElement("details");
     details.className = "more";
     var summary = document.createElement("summary");
-    summary.textContent = "Requirements, challenges & doubts";
+    summary.textContent = "Assigned, requirements, challenges & doubts";
     details.appendChild(summary);
 
     var dGrid = document.createElement("div");
     dGrid.className = "detail-grid";
+
+    var assignedBox = document.createElement("div");
+    var assignedLbl = document.createElement("span");
+    assignedLbl.className = "field-label";
+    assignedLbl.textContent = "Assigned when";
+    var assignedInput = document.createElement("input");
+    assignedInput.type = "datetime-local";
+    assignedInput.className = "assigned-when-field";
+    assignedInput.value = data.assignedAt || "";
+    assignedInput.addEventListener("change", function () {
+      assignedInput.setAttribute("data-value", assignedInput.value);
+    });
+    assignedInput.setAttribute("data-value", data.assignedAt || "");
+    assignedBox.appendChild(assignedLbl);
+    assignedBox.appendChild(assignedInput);
+    dGrid.appendChild(assignedBox);
 
     [["Requirements", data.requirements, "req-field"], ["Challenges", data.challenges, "chal-field"], ["Doubts", data.doubts, "doubt-field"]].forEach(function (item) {
       var box = document.createElement("div");
@@ -1702,7 +1908,7 @@
 
   // ---------- meals (one sitting per row: type, place, time, menu, paid by) ----------
   var MEAL_TYPES = ["Breakfast", "Lunch", "Tea Break", "Dinner"];
-  var MEAL_PAID_BY = ["Guest", "Bde HQ"];
+  var MEAL_PAID_BY = ["Guest", "Personal"];
   function buildMealRow(type, place, time, menu, paidBy) {
     var row = document.createElement("div");
     row.className = "meal-row";
@@ -1853,11 +2059,187 @@
     }
   });
 
+  // ---------- tap-to-pick time widget (hour / minute / AM-PM columns) ----------
+  // Native <input type="time"> renders as a typed/segmented field on a lot
+  // of phones rather than an actual picker, so check-in/out time uses this
+  // instead: a button that opens a small panel of scrollable choices.
+  var TP_HOURS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+  var TP_MINUTES = ["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"];
+  var TP_AMPM = ["AM", "PM"];
+
+  function formatTimeDisplay(hhmm) {
+    if (!hhmm) return "";
+    var parts = hhmm.split(":");
+    var h = parseInt(parts[0], 10);
+    var m = parts[1];
+    var ampm = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + ":" + m + " " + ampm;
+  }
+  function to24Hour(h12, m, ampm) {
+    var h = parseInt(h12, 10) % 12;
+    if (ampm === "PM") h += 12;
+    return String(h).padStart(2, "0") + ":" + m;
+  }
+
+  function populateTimePickerPanel(panel) {
+    if (panel.getAttribute("data-wired") === "true") return;
+    panel.setAttribute("data-wired", "true");
+
+    function buildCol(cls, values) {
+      var col = document.createElement("div");
+      col.className = "tp-col " + cls;
+      values.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = v;
+        b.setAttribute("data-v", v);
+        col.appendChild(b);
+      });
+      col.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        col.querySelectorAll("button").forEach(function (x) { x.classList.remove("tp-selected"); });
+        b.classList.add("tp-selected");
+      });
+      return col;
+    }
+
+    var hourCol = buildCol("tp-hour", TP_HOURS);
+    var minCol = buildCol("tp-min", TP_MINUTES);
+    var ampmCol = buildCol("tp-ampm", TP_AMPM);
+    var cols = document.createElement("div");
+    cols.className = "tp-cols";
+    cols.appendChild(hourCol);
+    cols.appendChild(minCol);
+    cols.appendChild(ampmCol);
+
+    var clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "tp-clear";
+    clearBtn.textContent = "Clear";
+    var doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.className = "tp-done";
+    doneBtn.textContent = "Set";
+    var actions = document.createElement("div");
+    actions.className = "tp-actions";
+    actions.appendChild(clearBtn);
+    actions.appendChild(doneBtn);
+
+    panel.appendChild(cols);
+    panel.appendChild(actions);
+    panel.addEventListener("click", function (e) { e.stopPropagation(); });
+
+    var wrap = panel.closest(".time-picker");
+    var trigger = wrap.querySelector(".time-picker-trigger");
+
+    clearBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      trigger.setAttribute("data-time", "");
+      trigger.textContent = "";
+      wrap.setAttribute("data-local-open", "false");
+      recompute();
+    });
+    doneBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var hSel = hourCol.querySelector(".tp-selected");
+      var mSel = minCol.querySelector(".tp-selected");
+      var aSel = ampmCol.querySelector(".tp-selected");
+      if (!hSel || !mSel || !aSel) return;
+      var hhmm = to24Hour(hSel.getAttribute("data-v"), mSel.getAttribute("data-v"), aSel.getAttribute("data-v"));
+      trigger.setAttribute("data-time", hhmm);
+      trigger.textContent = formatTimeDisplay(hhmm);
+      wrap.setAttribute("data-local-open", "false");
+      recompute();
+    });
+  }
+
+  function preselectTimePicker(wrap) {
+    var trigger = wrap.querySelector(".time-picker-trigger");
+    var panel = wrap.querySelector(".time-picker-panel");
+    var current = trigger.getAttribute("data-time") || "";
+    var hourCol = panel.querySelector(".tp-hour");
+    var minCol = panel.querySelector(".tp-min");
+    var ampmCol = panel.querySelector(".tp-ampm");
+    [hourCol, minCol, ampmCol].forEach(function (col) {
+      if (col) col.querySelectorAll("button").forEach(function (b) { b.classList.remove("tp-selected"); });
+    });
+    if (!current) return;
+    var parts = current.split(":");
+    var h = parseInt(parts[0], 10);
+    var m = parts[1];
+    var ampm = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    var hb = hourCol.querySelector('button[data-v="' + h12 + '"]');
+    var mb = minCol.querySelector('button[data-v="' + m + '"]');
+    var ab = ampmCol.querySelector('button[data-v="' + ampm + '"]');
+    if (hb) { hb.classList.add("tp-selected"); hb.scrollIntoView({ block: "nearest" }); }
+    if (mb) { mb.classList.add("tp-selected"); mb.scrollIntoView({ block: "nearest" }); }
+    if (ab) ab.classList.add("tp-selected");
+  }
+
+  function wireTimePicker(wrap) {
+    if (wrap.getAttribute("data-tp-wired") === "true") return;
+    wrap.setAttribute("data-tp-wired", "true");
+    var trigger = wrap.querySelector(".time-picker-trigger");
+    var panel = wrap.querySelector(".time-picker-panel");
+    populateTimePickerPanel(panel);
+    var initial = trigger.getAttribute("data-time");
+    if (initial) trigger.textContent = formatTimeDisplay(initial);
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = wrap.getAttribute("data-local-open") === "true";
+      document.querySelectorAll('.time-picker[data-local-open="true"]').forEach(function (w) {
+        if (w !== wrap) w.setAttribute("data-local-open", "false");
+      });
+      if (!isOpen) preselectTimePicker(wrap);
+      wrap.setAttribute("data-local-open", isOpen ? "false" : "true");
+    });
+  }
+
+  // used by buildRoomCard() to create a fresh picker for a newly-added room
+  function createTimePicker(extraClass, initialTime) {
+    var wrap = document.createElement("div");
+    wrap.className = "time-picker";
+    wrap.setAttribute("data-local-open", "false");
+    var trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "chip time-cell time-picker-trigger " + extraClass;
+    trigger.setAttribute("data-time", initialTime || "");
+    if (initialTime) trigger.textContent = formatTimeDisplay(initialTime);
+    var panel = document.createElement("div");
+    panel.className = "time-picker-panel";
+    panel.setAttribute("artifact-local", "");
+    wrap.appendChild(trigger);
+    wrap.appendChild(panel);
+    wireTimePicker(wrap);
+    return wrap;
+  }
+
+  document.addEventListener("click", function () {
+    document.querySelectorAll('.time-picker[data-local-open="true"]').forEach(function (w) {
+      w.setAttribute("data-local-open", "false");
+    });
+  });
+
   // ---------- room card builder ----------
   function buildRoomCard(data) {
-    var card = document.createElement("article");
+    var card = document.createElement("details");
     card.className = "room-card";
     card.setAttribute("data-local-editing", "false");
+
+    var cardSummary = document.createElement("summary");
+    cardSummary.className = "room-card-summary";
+    cardSummary.innerHTML =
+      '<span class="rcs-left"><span class="rcs-room"></span><span class="rcs-occupant"></span></span>' +
+      '<span class="chip rcs-status" data-state="Vacant">Vacant</span>' +
+      '<span class="rcs-chevron">▸</span>';
+    cardSummary.querySelector(".rcs-room").textContent = data.room || "Room";
+    cardSummary.querySelector(".rcs-occupant").textContent = data.occupant || "Vacant";
+    card.appendChild(cardSummary);
 
     var grid = document.createElement("div");
     grid.className = "grid";
@@ -1900,15 +2282,11 @@
     checkinCell.className = "date-cell checkin-cell";
     checkinCell.setAttribute("data-iso", data.checkinISO || "");
     checkinCell.value = data.checkinISO || "";
-    var checkinTimeCell = document.createElement("input");
-    checkinTimeCell.type = "time";
-    checkinTimeCell.className = "time-cell checkin-time-cell";
-    checkinTimeCell.setAttribute("data-time", data.checkinTime || "");
-    checkinTimeCell.value = data.checkinTime || "";
+    var checkinTimePicker = createTimePicker("checkin-time-cell", data.checkinTime);
     var checkinPair = document.createElement("div");
     checkinPair.className = "datetime-pair";
     checkinPair.appendChild(checkinCell);
-    checkinPair.appendChild(checkinTimeCell);
+    checkinPair.appendChild(checkinTimePicker);
     var checkinWrap = wrap("Check-in", checkinPair);
 
     var checkoutCell = document.createElement("input");
@@ -1916,15 +2294,11 @@
     checkoutCell.className = "date-cell checkout-cell";
     checkoutCell.setAttribute("data-iso", data.checkoutISO || "");
     checkoutCell.value = data.checkoutISO || "";
-    var checkoutTimeCell = document.createElement("input");
-    checkoutTimeCell.type = "time";
-    checkoutTimeCell.className = "time-cell checkout-time-cell";
-    checkoutTimeCell.setAttribute("data-time", data.checkoutTime || "");
-    checkoutTimeCell.value = data.checkoutTime || "";
+    var checkoutTimePicker = createTimePicker("checkout-time-cell", data.checkoutTime);
     var checkoutPair = document.createElement("div");
     checkoutPair.className = "datetime-pair";
     checkoutPair.appendChild(checkoutCell);
-    checkoutPair.appendChild(checkoutTimeCell);
+    checkoutPair.appendChild(checkoutTimePicker);
     var checkoutWrap = wrap("Check-out", checkoutPair);
 
     var statusChip = document.createElement("button");
@@ -2002,14 +2376,14 @@
     pGridA.className = "protocol-grid";
     pGridA.appendChild(pill("Flower bouquet given", data.bouquetGiven, "bouquet-given-pill"));
     pGridA.appendChild(textField("Bouquet type", data.bouquetType, "Not decided", "bouquet-type-field"));
-    pGridA.appendChild(pill("Fruit basket given", data.fruitBasketGiven));
-    pGridA.appendChild(textField("Fruit basket details", data.fruitBasketDetail, "Not decided"));
-    pGridA.appendChild(pill("Chocolate box given", data.chocolateBoxGiven));
-    pGridA.appendChild(textField("Chocolate box details", data.chocolateBoxDetail, "Not decided"));
+    pGridA.appendChild(pill("Fruit basket given", data.fruitBasketGiven, "fruit-basket-pill"));
+    pGridA.appendChild(textField("Fruit basket details", data.fruitBasketDetail, "Not decided", "fruit-basket-field"));
+    pGridA.appendChild(pill("Chocolate box given", data.chocolateBoxGiven, "chocolate-box-pill"));
+    pGridA.appendChild(textField("Chocolate box details", data.chocolateBoxDetail, "Not decided", "chocolate-box-field"));
     pGridA.appendChild(pill("Mess waiter assigned", data.messWaiterAssigned, "mess-waiter-pill"));
     pGridA.appendChild(textField("Assigned mess waiter/waiters", data.waiterName, "Not assigned", "waiter-name-field"));
-    pGridA.appendChild(pill("Welcome drinks arranged", data.welcomeDrinks));
-    pGridA.appendChild(textField("Welcome drinks (what)", data.welcomeDrinksDetail, "Not decided"));
+    pGridA.appendChild(pill("Welcome drinks arranged", data.welcomeDrinks, "welcome-drinks-pill"));
+    pGridA.appendChild(textField("Welcome drinks (what)", data.welcomeDrinksDetail, "Not decided", "welcome-drinks-field"));
     pGridA.appendChild(pill("Gift planned", data.giftPlanned, "gift-planned-pill"));
     pGridA.appendChild(textField("Gift (what)", data.giftWhat, "Not decided", "gift-what-field"));
     details.appendChild(pGridA);
@@ -2018,9 +2392,9 @@
 
     var pGridB = document.createElement("div");
     pGridB.className = "protocol-grid";
-    pGridB.appendChild(pill("Session at Golpogriho", data.golpogriho));
-    pGridB.appendChild(pill("Room rent charged", data.rentCharged));
-    pGridB.appendChild(pill("Meals / other costs paid by guest", data.costsPaidByGuest));
+    pGridB.appendChild(pill("Session at Golpogriho", data.golpogriho, "golpogriho-pill"));
+    pGridB.appendChild(pill("Room rent charged", data.rentCharged, "rent-charged-pill"));
+    pGridB.appendChild(pill("Meals / other costs paid by guest", data.costsPaidByGuest, "costs-paid-pill"));
     details.appendChild(pGridB);
 
     card.appendChild(details);
@@ -2035,6 +2409,16 @@
     taskMoreFields.classList.toggle("open");
   });
 
+  // "Assigned when" defaults to the moment the task is entered — formatted
+  // for a <input type="datetime-local"> (local time, no timezone suffix).
+  function nowLocalDatetimeString() {
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  var taskAssignedWhenInput = document.getElementById("taskAssignedWhen");
+  if (taskAssignedWhenInput) taskAssignedWhenInput.value = nowLocalDatetimeString();
+
   function addTask() {
     var text = document.getElementById("taskInput").value.trim();
     if (!text) return;
@@ -2044,6 +2428,7 @@
       category: category,
       givenBy: document.getElementById("taskGivenBy").value.trim(),
       assignee: document.getElementById("taskAssignee").value.trim(),
+      assignedAt: document.getElementById("taskAssignedWhen").value || nowLocalDatetimeString(),
       deadlineISO: document.getElementById("taskDeadline").value,
       priority: document.getElementById("taskPriority").value.trim() || "Low",
       status: "Pending",
@@ -2062,6 +2447,7 @@
     document.getElementById("taskCategory").value = "";
     document.getElementById("taskGivenBy").value = "";
     document.getElementById("taskAssignee").value = "";
+    document.getElementById("taskAssignedWhen").value = nowLocalDatetimeString();
     document.getElementById("taskDeadline").value = "";
     document.getElementById("taskPriority").value = "";
     document.getElementById("taskReq").value = "";
@@ -2129,16 +2515,42 @@
   // click. A vacant box adds itself to the multi-select (additive, so several
   // board clicks build up one guest's room list); "+ Add room" primes the
   // new-room name field instead.
+  function updateRoomMultiSelectLabel() {
+    var panel = document.getElementById("roomMultiSelectPanel");
+    var label = document.getElementById("roomMultiSelectLabel");
+    if (!panel || !label) return;
+    var checked = Array.prototype.filter.call(panel.querySelectorAll("input[type=checkbox]"), function (cb) { return cb.checked; });
+    if (!checked.length) label.textContent = "Select room(s)";
+    else if (checked.length === 1) label.textContent = checked[0].value;
+    else label.textContent = checked.length + " rooms selected";
+  }
+
+  // checkbox-dropdown open/close — a plain button + absolutely positioned
+  // panel, since a native <select multiple> needs ctrl/cmd-click and reads
+  // as a single scroll list on a phone rather than a checklist.
+  var roomMultiSelectWrap = document.getElementById("roomMultiSelectWrap");
+  document.getElementById("roomMultiSelectTrigger").addEventListener("click", function (e) {
+    e.stopPropagation();
+    roomMultiSelectWrap.setAttribute("data-local-open", roomMultiSelectWrap.getAttribute("data-local-open") === "true" ? "false" : "true");
+  });
+  document.getElementById("roomMultiSelectPanel").addEventListener("click", function (e) {
+    e.stopPropagation();
+  });
+  document.addEventListener("click", function () {
+    if (roomMultiSelectWrap.getAttribute("data-local-open") === "true") roomMultiSelectWrap.setAttribute("data-local-open", "false");
+  });
+
   function startRoomAllotment(name) {
-    var multiSelect = document.getElementById("roomMultiSelect");
+    var panel = document.getElementById("roomMultiSelectPanel");
     var input = document.getElementById("roomInput");
     if (name === "__new__") {
       input.value = "";
       input.focus();
-    } else if (multiSelect) {
-      Array.prototype.forEach.call(multiSelect.options, function (o) {
-        if (o.value === name) o.selected = true;
+    } else if (panel) {
+      Array.prototype.forEach.call(panel.querySelectorAll("input[type=checkbox]"), function (cb) {
+        if (cb.value === name) cb.checked = true;
       });
+      updateRoomMultiSelectLabel();
     }
     roomMoreFields.classList.add("open");
     document.getElementById("roomOccupant").closest(".composer").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2163,9 +2575,9 @@
       var checkoutEl = existing.querySelector(".checkout-cell");
       if (d.checkoutISO && checkoutEl) { checkoutEl.value = d.checkoutISO; checkoutEl.setAttribute("data-iso", d.checkoutISO); }
       var checkinTimeEl = existing.querySelector(".checkin-time-cell");
-      if (d.checkinTime && checkinTimeEl) { checkinTimeEl.value = d.checkinTime; checkinTimeEl.setAttribute("data-time", d.checkinTime); }
+      if (d.checkinTime && checkinTimeEl) { checkinTimeEl.setAttribute("data-time", d.checkinTime); checkinTimeEl.textContent = formatTimeDisplay(d.checkinTime); }
       var checkoutTimeEl = existing.querySelector(".checkout-time-cell");
-      if (d.checkoutTime && checkoutTimeEl) { checkoutTimeEl.value = d.checkoutTime; checkoutTimeEl.setAttribute("data-time", d.checkoutTime); }
+      if (d.checkoutTime && checkoutTimeEl) { checkoutTimeEl.setAttribute("data-time", d.checkoutTime); checkoutTimeEl.textContent = formatTimeDisplay(d.checkoutTime); }
       var chip = existing.querySelector(".status-chip");
       if (chip && d.occupant) { chip.setAttribute("data-state", "Occupied"); chip.textContent = "Occupied"; }
       var receptionList = existing.querySelector(".reception-list");
@@ -2230,8 +2642,8 @@
     var contact = document.getElementById("roomContact").value.trim();
     var checkinISO = document.getElementById("roomCheckin").value;
     var checkoutISO = document.getElementById("roomCheckout").value;
-    var checkinTime = document.getElementById("roomCheckinTime").value;
-    var checkoutTime = document.getElementById("roomCheckoutTime").value;
+    var checkinTime = document.querySelector("#roomCheckinTime .time-picker-trigger").getAttribute("data-time") || "";
+    var checkoutTime = document.querySelector("#roomCheckoutTime .time-picker-trigger").getAttribute("data-time") || "";
     var receivers = document.getElementById("roomReceiver").value.split(",")
       .map(function (n) { return n.trim(); })
       .filter(function (n) { return n; });
@@ -2248,9 +2660,9 @@
       };
     });
 
-    var multiSelect = document.getElementById("roomMultiSelect");
-    var selectedRooms = multiSelect
-      ? Array.prototype.filter.call(multiSelect.options, function (o) { return o.selected; }).map(function (o) { return o.value; })
+    var msPanel = document.getElementById("roomMultiSelectPanel");
+    var selectedRooms = msPanel
+      ? Array.prototype.filter.call(msPanel.querySelectorAll("input[type=checkbox]"), function (cb) { return cb.checked; }).map(function (cb) { return cb.value; })
       : [];
     var newRoomName = document.getElementById("roomInput").value.trim();
     var roomsToAllot = selectedRooms.slice();
@@ -2274,13 +2686,19 @@
     document.getElementById("roomContact").value = "";
     document.getElementById("roomCheckin").value = "";
     document.getElementById("roomCheckout").value = "";
-    document.getElementById("roomCheckinTime").value = "";
-    document.getElementById("roomCheckoutTime").value = "";
+    [document.getElementById("roomCheckinTime"), document.getElementById("roomCheckoutTime")].forEach(function (w) {
+      var t = w.querySelector(".time-picker-trigger");
+      t.setAttribute("data-time", "");
+      t.textContent = "";
+    });
     document.getElementById("roomReceiver").value = "";
     document.getElementById("roomWaiter").value = "";
     document.getElementById("roomGift").value = "";
     document.getElementById("roomBouquet").value = "";
-    if (multiSelect) Array.prototype.forEach.call(multiSelect.options, function (o) { o.selected = false; });
+    if (msPanel) {
+      Array.prototype.forEach.call(msPanel.querySelectorAll("input[type=checkbox]"), function (cb) { cb.checked = false; });
+      updateRoomMultiSelectLabel();
+    }
     document.getElementById("roomMealRows").innerHTML = "";
     recompute();
   }
@@ -2300,7 +2718,11 @@
         recompute();
       });
     }
+    card.querySelectorAll(".time-picker").forEach(wireTimePicker);
   });
+
+  // wire the two composer check-in/check-out time pickers (statically served, not built by JS)
+  document.querySelectorAll(".composer .time-picker").forEach(wireTimePicker);
 
   var TASK_CONTAINERS = [
     { key: "Bungalow", id: "taskList-Bungalow", emptyText: "No Bungalow tasks yet." },
@@ -2455,8 +2877,21 @@
       else if (status === "Reserved") reserved++;
       else vacant++;
       var nameEl = card.querySelector(".task-text");
+      var roomName = (nameEl && nameEl.textContent.trim()) || "Room";
+
+      // mirror room/occupant/status onto the always-visible summary row —
+      // this is purely computed display, re-derived identically on every
+      // viewer from the real (synced) fields inside the card's grid.
+      var rcsRoom = card.querySelector(".rcs-room");
+      if (rcsRoom) rcsRoom.textContent = roomName;
+      var rcsOccupant = card.querySelector(".rcs-occupant");
+      if (rcsOccupant) rcsOccupant.textContent = occupantName || "Vacant";
+      var rcsStatus = card.querySelector(".rcs-status");
+      if (rcsStatus) { rcsStatus.setAttribute("data-state", status); rcsStatus.textContent = status; }
+
       boardEntries.push({
-        name: (nameEl && nameEl.textContent.trim()) || "Room",
+        name: roomName,
+        occupant: occupantName,
         status: status,
         card: card
       });
@@ -2471,13 +2906,21 @@
         box.type = "button";
         var stateClass = entry.status === "Occupied" ? "is-occupied" : (entry.status === "Reserved" ? "is-reserved" : "is-vacant");
         box.className = "room-box " + stateClass;
-        box.textContent = entry.name;
+        var boxName = document.createElement("span");
+        boxName.className = "room-box-name";
+        boxName.textContent = entry.name;
+        box.appendChild(boxName);
+        if (entry.occupant) {
+          var boxOcc = document.createElement("span");
+          boxOcc.className = "room-box-occupant";
+          boxOcc.textContent = entry.occupant;
+          box.appendChild(boxOcc);
+        }
         box.addEventListener("click", function () {
           if (entry.status === "Vacant") {
             startRoomAllotment(entry.name);
           } else {
-            var details = entry.card.querySelector("details.more");
-            if (details) details.open = true;
+            entry.card.open = true;
             entry.card.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         });
@@ -2491,19 +2934,35 @@
       boardEl.appendChild(addTile);
     }
 
-    // vacant-room multi-select in the composer — preserve whatever's currently
-    // checked so picking rooms across several recomputes (e.g. board clicks) sticks
-    var multiSelect = document.getElementById("roomMultiSelect");
-    if (multiSelect) {
-      var keepSelected = Array.prototype.filter.call(multiSelect.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
-      multiSelect.innerHTML = "";
-      boardEntries.filter(function (e) { return e.status === "Vacant"; }).forEach(function (e) {
-        var opt = document.createElement("option");
-        opt.value = e.name;
-        opt.textContent = e.name;
-        if (keepSelected.indexOf(e.name) !== -1) opt.selected = true;
-        multiSelect.appendChild(opt);
+    // vacant-room checkbox dropdown in the composer — preserve whatever's
+    // currently checked so picking rooms across several recomputes (e.g.
+    // board clicks) sticks
+    var msPanel = document.getElementById("roomMultiSelectPanel");
+    if (msPanel) {
+      var keepChecked = Array.prototype.filter.call(msPanel.querySelectorAll("input[type=checkbox]"), function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+      msPanel.innerHTML = "";
+      var vacantEntries = boardEntries.filter(function (e) { return e.status === "Vacant"; });
+      if (!vacantEntries.length) {
+        var emptyMsg = document.createElement("div");
+        emptyMsg.className = "rms-empty";
+        emptyMsg.textContent = "No vacant rooms — type a new room name instead.";
+        msPanel.appendChild(emptyMsg);
+      }
+      vacantEntries.forEach(function (e) {
+        var optLabel = document.createElement("label");
+        optLabel.className = "rms-option";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = e.name;
+        cb.checked = keepChecked.indexOf(e.name) !== -1;
+        cb.addEventListener("change", updateRoomMultiSelectLabel);
+        var span = document.createElement("span");
+        span.textContent = e.name;
+        optLabel.appendChild(cb);
+        optLabel.appendChild(span);
+        msPanel.appendChild(optLabel);
       });
+      updateRoomMultiSelectLabel();
     }
 
     document.getElementById("statPending").textContent = pending;
@@ -2524,82 +2983,161 @@
 
   // date pickers (deadline / check-in / check-out) write their value into data-iso on change,
   // since that attribute — not the raw input value — is what overdue/occupied math and the
-  // scheduled check-in (reading the raw page) both key off. Check-in/out time pickers mirror
-  // their value into data-time the same way, for the same reason.
+  // scheduled check-in (reading the raw page) both key off. (Check-in/out time uses the
+  // tap-to-pick widget above, which writes data-time itself on "Set".)
   document.addEventListener("change", function (e) {
     if (!e.target || !e.target.classList) return;
     if (e.target.classList.contains("date-cell")) {
       e.target.setAttribute("data-iso", e.target.value || "");
       recompute();
-    } else if (e.target.classList.contains("time-cell")) {
-      e.target.setAttribute("data-time", e.target.value || "");
-      recompute();
     }
   });
 
-  // ---------- voice dictation ----------
-  // Browser speech-to-text only: the recognizer transcribes in whichever
-  // language is selected (English or Bangla) and drops the words straight
-  // into the field. There's no on-device Bangla→English translation here —
-  // this artifact can't call an outside translation service — so a Bangla
-  // dictation lands as Bangla script, ready to hand-correct/retype in
-  // English if that's what the record needs.
-  var voiceLang = "en-US";
-  document.querySelectorAll("#voiceLangToggle .lang-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      voiceLang = btn.getAttribute("data-lang");
-      document.querySelectorAll("#voiceLangToggle .lang-btn").forEach(function (b) {
-        b.classList.toggle("active", b === btn);
-      });
-    });
-  });
 
-  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
-  function attachMic(btn, targetInput) {
-    if (!btn || !targetInput) return;
-    if (!SpeechRecognitionCtor) {
-      btn.setAttribute("hidden", "hidden");
-      return;
-    }
-    var recognition = null;
-    var listening = false;
-    btn.addEventListener("click", function () {
-      if (listening) {
-        if (recognition) recognition.stop();
-        return;
-      }
-      recognition = new SpeechRecognitionCtor();
-      recognition.lang = voiceLang;
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-      recognition.onstart = function () {
-        listening = true;
-        btn.classList.add("listening");
+  // ---------- localStorage persistence (this self-hosted copy only) ----------
+  var STORAGE_KEY = "staff-capt-asst-v1";
+
+  function textOf(el) { return el ? el.textContent.trim() : ""; }
+  function checkedOf(el) { return !!(el && el.checked); }
+  function stateOf(el, fallback) { return el ? (el.getAttribute("data-state") || fallback) : fallback; }
+
+  function serializeTasks() {
+    return Array.prototype.map.call(document.querySelectorAll("#panel-tasks .task-row"), function (row) {
+      return {
+        task: textOf(row.querySelector(".task-text")),
+        givenBy: textOf(row.querySelector(".given-by-field")),
+        assignee: textOf(row.querySelector(".assignee-field")),
+        assignedAt: (row.querySelector(".assigned-when-field") || {}).value || "",
+        deadlineISO: (row.querySelector(".date-cell") || {}).getAttribute ? row.querySelector(".date-cell").getAttribute("data-iso") || "" : "",
+        priority: stateOf(row.querySelector(".priority-chip"), "Low"),
+        category: stateOf(row.querySelector(".category-chip"), "Other"),
+        status: stateOf(row.querySelector(".status-chip"), "Pending"),
+        requirements: textOf(row.querySelector(".req-field")),
+        challenges: textOf(row.querySelector(".chal-field")),
+        doubts: textOf(row.querySelector(".doubt-field"))
       };
-      recognition.onresult = function (e) {
-        var transcript = e.results[0][0].transcript.trim();
-        if (!transcript) return;
-        var existing = targetInput.value ? targetInput.value.trim() + " " : "";
-        targetInput.value = existing + transcript;
-        targetInput.dispatchEvent(new Event("input", { bubbles: true }));
-        targetInput.dispatchEvent(new Event("change", { bubbles: true }));
-        targetInput.focus();
-      };
-      recognition.onerror = function () {
-        listening = false;
-        btn.classList.remove("listening");
-      };
-      recognition.onend = function () {
-        listening = false;
-        btn.classList.remove("listening");
-      };
-      recognition.start();
     });
   }
-  attachMic(document.getElementById("taskMic"), document.getElementById("taskInput"));
-  attachMic(document.getElementById("personalMic"), document.getElementById("personalInput"));
-  attachMic(document.getElementById("roomOccupantMic"), document.getElementById("roomOccupant"));
-  attachMic(document.getElementById("roomContactMic"), document.getElementById("roomContact"));
+  function serializePersonalTasks() {
+    return Array.prototype.map.call(document.querySelectorAll("#personalTaskList .task-row"), function (row) {
+      var dc = row.querySelector(".date-cell");
+      return {
+        task: textOf(row.querySelector(".task-text")),
+        deadlineISO: dc ? dc.getAttribute("data-iso") || "" : "",
+        priority: stateOf(row.querySelector(".priority-chip"), "Low"),
+        status: stateOf(row.querySelector(".status-chip"), "Pending"),
+        notes: textOf(row.querySelector(".note-field"))
+      };
+    });
+  }
+  function serializeRooms() {
+    return Array.prototype.map.call(document.querySelectorAll("#roomList .room-card"), function (card) {
+      var receivers = Array.prototype.map.call(card.querySelectorAll(".reception-person .protocol-text"), textOf).filter(Boolean);
+      var meals = Array.prototype.map.call(card.querySelectorAll(".meal-row"), function (r) {
+        return {
+          type: stateOf(r.querySelector(".meal-type-chip"), "Breakfast"),
+          place: textOf(r.querySelector(".meal-place")),
+          time: textOf(r.querySelector(".meal-time")),
+          menu: textOf(r.querySelector(".meal-menu")),
+          paidBy: stateOf(r.querySelector(".meal-paidby-chip"), "Guest")
+        };
+      });
+      var checkinCell = card.querySelector(".checkin-cell");
+      var checkoutCell = card.querySelector(".checkout-cell");
+      var checkinTimeCell = card.querySelector(".checkin-time-cell");
+      var checkoutTimeCell = card.querySelector(".checkout-time-cell");
+      return {
+        room: textOf(card.querySelector(".task-text")),
+        occupant: textOf(card.querySelector(".occupant-field")),
+        guests: textOf(card.querySelector(".guests-field")),
+        contact: textOf(card.querySelector(".contact-field")),
+        checkinISO: checkinCell ? checkinCell.getAttribute("data-iso") || "" : "",
+        checkoutISO: checkoutCell ? checkoutCell.getAttribute("data-iso") || "" : "",
+        checkinTime: checkinTimeCell ? checkinTimeCell.getAttribute("data-time") || "" : "",
+        checkoutTime: checkoutTimeCell ? checkoutTimeCell.getAttribute("data-time") || "" : "",
+        status: stateOf(card.querySelector(".status-chip"), "Vacant"),
+        receivers: receivers,
+        messWaiterAssigned: checkedOf(card.querySelector(".mess-waiter-pill input")),
+        waiterName: textOf(card.querySelector(".waiter-name-field")),
+        meals: meals,
+        bouquetGiven: checkedOf(card.querySelector(".bouquet-given-pill input")),
+        bouquetType: textOf(card.querySelector(".bouquet-type-field")),
+        fruitBasketGiven: checkedOf(card.querySelector(".fruit-basket-pill input")),
+        fruitBasketDetail: textOf(card.querySelector(".fruit-basket-field")),
+        chocolateBoxGiven: checkedOf(card.querySelector(".chocolate-box-pill input")),
+        chocolateBoxDetail: textOf(card.querySelector(".chocolate-box-field")),
+        welcomeDrinks: checkedOf(card.querySelector(".welcome-drinks-pill input")),
+        welcomeDrinksDetail: textOf(card.querySelector(".welcome-drinks-field")),
+        giftPlanned: checkedOf(card.querySelector(".gift-planned-pill input")),
+        giftWhat: textOf(card.querySelector(".gift-what-field")),
+        golpogriho: checkedOf(card.querySelector(".golpogriho-pill input")),
+        rentCharged: checkedOf(card.querySelector(".rent-charged-pill input")),
+        costsPaidByGuest: checkedOf(card.querySelector(".costs-paid-pill input"))
+      };
+    });
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        tasks: serializeTasks(),
+        personalTasks: serializePersonalTasks(),
+        rooms: serializeRooms()
+      }));
+    } catch (err) { }
+  }
+
+  function loadState() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (err) { return; }
+    if (!raw) return;
+    var state;
+    try { state = JSON.parse(raw); } catch (err) { return; }
+    if (!state) return;
+
+    if (state.tasks) {
+      TASK_CONTAINERS.forEach(function (cfg) {
+        var el = document.getElementById(cfg.id);
+        if (el) el.innerHTML = "";
+      });
+      state.tasks.forEach(function (t) {
+        var containerId = t.status === "Done" ? "taskList-Completed" : ("taskList-" + categorySlug(t.category));
+        var container = document.getElementById(containerId) || document.getElementById("taskList-Other");
+        container.appendChild(buildTaskRow(t));
+      });
+    }
+
+    if (state.personalTasks) {
+      var pList = document.getElementById("personalTaskList");
+      if (pList) {
+        pList.innerHTML = "";
+        state.personalTasks.forEach(function (t) { pList.appendChild(buildPersonalTaskRow(t)); });
+      }
+    }
+
+    if (state.rooms) {
+      var roomListEl = document.getElementById("roomList");
+      if (roomListEl) {
+        roomListEl.innerHTML = "";
+        state.rooms.forEach(function (r) { roomListEl.appendChild(buildRoomCard(r)); });
+      }
+    }
+  }
+
+  var saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 400);
+  }
+  ["taskGroups", "personalTaskList", "roomList"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) new MutationObserver(scheduleSave).observe(el, { childList: true, subtree: true, attributes: true, characterData: true });
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.type === "checkbox") scheduleSave();
+  });
+
+  loadState();
 
   document.addEventListener("claude:edit", recompute);
   document.addEventListener("DOMContentLoaded", recompute);
