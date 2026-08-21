@@ -350,6 +350,11 @@
   }
   .composer .more-fields textarea { resize: vertical; min-height: 44px; }
   #roomMealsComposer { grid-column: 1 / -1; }
+  .bottom-send-btn {
+    grid-column: 1 / -1;
+    padding: 12px 18px;
+    margin-top: 4px;
+  }
   .composer-meal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
   .composer-meal-row {
     display: grid;
@@ -412,16 +417,23 @@
   .task-row, .room-card {
     background: var(--surface);
     border: 1px solid var(--line);
+    border-left-width: 4px;
     border-radius: 10px;
     box-shadow: var(--shadow);
+    padding: 0;
   }
-  .task-row { padding: 12px 14px; }
-  .task-row.overdue { border-color: var(--danger); }
+  /* Priority colors the left edge of a task row so it reads at a glance
+     without opening it. Overdue always wins over priority. */
+  .task-row[data-priority="Low"] { border-left-color: var(--warn); }
+  .task-row[data-priority="Medium"] { border-left-color: var(--accent); }
+  .task-row[data-priority="High"] { border-left-color: var(--brass); }
+  .task-row[data-priority="Urgent"] { border-left-color: var(--danger); }
+  .task-row.overdue { border-left-color: var(--danger); }
 
-  /* Room cards are collapsible <details> — a compact summary row (room,
-     occupant, status) is always visible; the editable grid and reception/
-     protocol sections only render once the card is opened. */
-  .room-card { padding: 0; }
+  /* Task rows and room cards are collapsible <details> — a compact summary
+     row is always visible; the editable grid and extra detail sections only
+     render once the row/card is opened. */
+  .task-row > summary.task-row-summary,
   .room-card > summary.room-card-summary {
     cursor: pointer;
     list-style: none;
@@ -431,13 +443,24 @@
     gap: 10px;
     padding: 12px 14px;
   }
-  .room-card > summary.room-card-summary::-webkit-details-marker { display: none; }
+  .task-row > summary::-webkit-details-marker,
+  .room-card > summary::-webkit-details-marker { display: none; }
+  .task-row > summary .tcs-left,
   .room-card > summary .rcs-left {
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
     flex: 1;
+  }
+  .task-row > summary .tcs-task {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .room-card > summary .rcs-room {
     font-family: "Barlow Condensed", sans-serif;
@@ -446,24 +469,32 @@
     color: var(--ink);
     white-space: nowrap;
   }
+  .task-row > summary .tcs-meta,
   .room-card > summary .rcs-occupant {
     color: var(--ink-dim);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .task-row > summary .tcs-status,
+  .task-row > summary .tcs-overdue {
+    flex-shrink: 0;
+  }
+  .task-row > summary .tcs-chevron,
   .room-card > summary .rcs-chevron {
     color: var(--ink-dim);
     transition: transform 0.15s ease;
     flex-shrink: 0;
   }
+  .task-row[open] > summary .tcs-chevron,
   .room-card[open] > summary .rcs-chevron { transform: rotate(90deg); }
+  .task-row[open] > summary.task-row-summary,
   .room-card[open] > summary.room-card-summary {
     border-bottom: 1px solid var(--line);
   }
-  .room-card > .grid { padding: 14px; }
-  .room-card > details.more { margin: 0 14px 14px; }
+  .task-row > .grid, .room-card > .grid { padding: 14px; }
+  .task-row > details.more, .room-card > details.more { margin: 0 14px 14px; }
 
   .task-row .grid {
     display: grid;
@@ -998,6 +1029,7 @@
           <label>Doubts</label>
           <textarea id="taskDoubt" placeholder="Questions to clarify with command"></textarea>
         </div>
+        <button type="button" class="send-btn bottom-send-btn" id="taskSendBottom">Add task</button>
       </div>
     </div>
 
@@ -1067,6 +1099,7 @@
           <label>Notes</label>
           <textarea id="personalNotes" placeholder="Anything else to remember"></textarea>
         </div>
+        <button type="button" class="send-btn bottom-send-btn" id="personalSendBottom">Add task</button>
       </div>
     </div>
 
@@ -1141,6 +1174,7 @@
           <div class="composer-meal-list" id="roomMealRows"></div>
           <button type="button" class="add-meal-btn" id="roomAddMealBtn">+ Add meal</button>
         </div>
+        <button type="button" class="send-btn bottom-send-btn" id="roomSendBottom">Allot / save</button>
       </div>
     </div>
 
@@ -1638,8 +1672,22 @@
 
   // ---------- task row builder ----------
   function buildTaskRow(data) {
-    var row = document.createElement("article");
+    var row = document.createElement("details");
     row.className = "task-row";
+    row.setAttribute("data-priority", data.priority || "Low");
+
+    var rowSummary = document.createElement("summary");
+    rowSummary.className = "task-row-summary";
+    rowSummary.innerHTML =
+      '<span class="tcs-left"><span class="tcs-task"></span><span class="tcs-meta"></span></span>' +
+      '<span class="overdue-badge tcs-overdue">Overdue</span>' +
+      '<span class="chip tcs-status" data-state="Pending">Pending</span>' +
+      '<span class="tcs-chevron">▸</span>';
+    rowSummary.querySelector(".tcs-task").textContent = data.task || "Untitled task";
+    var tcsStatusInit = rowSummary.querySelector(".tcs-status");
+    tcsStatusInit.setAttribute("data-state", data.status || "Pending");
+    tcsStatusInit.textContent = data.status || "Pending";
+    row.appendChild(rowSummary);
 
     var grid = document.createElement("div");
     grid.className = "grid";
@@ -1794,8 +1842,22 @@
 
   // ---------- personal task row builder (simpler: no segment, no given-by) ----------
   function buildPersonalTaskRow(data) {
-    var row = document.createElement("article");
+    var row = document.createElement("details");
     row.className = "task-row personal-row";
+    row.setAttribute("data-priority", data.priority || "Low");
+
+    var rowSummary = document.createElement("summary");
+    rowSummary.className = "task-row-summary";
+    rowSummary.innerHTML =
+      '<span class="tcs-left"><span class="tcs-task"></span><span class="tcs-meta"></span></span>' +
+      '<span class="overdue-badge tcs-overdue">Overdue</span>' +
+      '<span class="chip tcs-status" data-state="Pending">Pending</span>' +
+      '<span class="tcs-chevron">▸</span>';
+    rowSummary.querySelector(".tcs-task").textContent = data.task || "Untitled task";
+    var tcsStatusInitP = rowSummary.querySelector(".tcs-status");
+    tcsStatusInitP.setAttribute("data-state", data.status || "Pending");
+    tcsStatusInitP.textContent = data.status || "Pending";
+    row.appendChild(rowSummary);
 
     var grid = document.createElement("div");
     grid.className = "grid";
@@ -2456,6 +2518,7 @@
     recompute();
   }
   document.getElementById("taskSend").addEventListener("click", addTask);
+  document.getElementById("taskSendBottom").addEventListener("click", addTask);
   document.getElementById("taskInput").addEventListener("keydown", function (e) {
     if (e.key === "Enter") addTask();
   });
@@ -2491,6 +2554,7 @@
     recompute();
   }
   document.getElementById("personalSend").addEventListener("click", addPersonalTask);
+  document.getElementById("personalSendBottom").addEventListener("click", addPersonalTask);
   document.getElementById("personalInput").addEventListener("keydown", function (e) {
     if (e.key === "Enter") addPersonalTask();
   });
@@ -2703,6 +2767,7 @@
     recompute();
   }
   document.getElementById("roomSend").addEventListener("click", addRoom);
+  document.getElementById("roomSendBottom").addEventListener("click", addRoom);
   document.getElementById("roomInput").addEventListener("keydown", function (e) {
     if (e.key === "Enter") addRoom();
   });
@@ -2774,6 +2839,31 @@
   }
 
   // ---------- recompute stats + overdue flags (runs for every viewer, from shared data already in the DOM) ----------
+  // Mirrors the live (editable) task fields onto the collapsed summary bar —
+  // task text, status chip, priority color, and a compact assignee/deadline
+  // line — same idea as the room-card rcs-* mirroring below.
+  function mirrorTaskRowSummary(row, status, iso) {
+    var priorityChip = row.querySelector(".priority-chip");
+    row.setAttribute("data-priority", priorityChip ? priorityChip.getAttribute("data-state") : "Low");
+    var taskCell = row.querySelector(".task-text");
+    var tcsTask = row.querySelector(".tcs-task");
+    if (tcsTask) tcsTask.textContent = (taskCell && taskCell.textContent.trim()) || "Untitled task";
+    var tcsStatus = row.querySelector(".tcs-status");
+    if (tcsStatus) {
+      tcsStatus.setAttribute("data-state", status);
+      tcsStatus.textContent = status;
+    }
+    var assigneeCell = row.querySelector(".assignee-field");
+    var tcsMeta = row.querySelector(".tcs-meta");
+    if (tcsMeta) {
+      var metaParts = [];
+      var assigneeName = assigneeCell ? assigneeCell.textContent.trim() : "";
+      if (assigneeName) metaParts.push(assigneeName);
+      if (iso) metaParts.push("Due " + fmtDate(iso));
+      tcsMeta.textContent = metaParts.join(" · ");
+    }
+  }
+
   function recompute() {
     var today = todayISO();
     var nowHM = nowHHMM();
@@ -2790,6 +2880,7 @@
       row.classList.toggle("overdue", !!isOverdue);
       if (isOverdue) overdue++;
       if (status !== "Done") pending++;
+      mirrorTaskRowSummary(row, status, iso);
     });
 
     TASK_CONTAINERS.forEach(function (cfg) {
@@ -2819,6 +2910,7 @@
       var deadlineCell = row.querySelector(".date-cell");
       var iso = deadlineCell ? deadlineCell.getAttribute("data-iso") : "";
       row.classList.toggle("overdue", !!(status !== "Done" && iso && iso < today));
+      mirrorTaskRowSummary(row, status, iso);
     });
     var personalEmptyNote = document.getElementById("personalEmpty");
     if (!personalRows.length && !personalEmptyNote) {
