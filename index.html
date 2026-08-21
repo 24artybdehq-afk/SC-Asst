@@ -37,46 +37,46 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #10150d;
-      --surface: #171f14;
-      --surface-2: #212b1b;
-      --ink: #e6ecdb;
-      --ink-dim: #99a988;
-      --line: #313f28;
-      --accent: #82b06f;
-      --accent-soft: #263620;
-      --accent-ink: #0f170c;
-      --brass: #cfa95c;
-      --brass-soft: #392f1a;
-      --danger: #dd8468;
-      --danger-soft: #3a241d;
-      --good: #7cc48f;
-      --good-soft: #1f3324;
-      --warn: #d8bd67;
-      --warn-soft: #392f17;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+      --bg: #060706;
+      --surface: #121412;
+      --surface-2: #1c1f1a;
+      --ink: #eef1e6;
+      --ink-dim: #9aa38f;
+      --line: #2a2e26;
+      --accent: #8fc17a;
+      --accent-soft: #1b2a17;
+      --accent-ink: #0a0f08;
+      --brass: #d4b06a;
+      --brass-soft: #2c2311;
+      --danger: #e2896a;
+      --danger-soft: #2c1912;
+      --good: #86cf95;
+      --good-soft: #16261b;
+      --warn: #e0c470;
+      --warn-soft: #2c2410;
+      --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 12px 34px -16px rgba(0,0,0,0.85);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #10150d;
-    --surface: #171f14;
-    --surface-2: #212b1b;
-    --ink: #e6ecdb;
-    --ink-dim: #99a988;
-    --line: #313f28;
-    --accent: #82b06f;
-    --accent-soft: #263620;
-    --accent-ink: #0f170c;
-    --brass: #cfa95c;
-    --brass-soft: #392f1a;
-    --danger: #dd8468;
-    --danger-soft: #3a241d;
-    --good: #7cc48f;
-    --good-soft: #1f3324;
-    --warn: #d8bd67;
-    --warn-soft: #392f17;
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+    --bg: #060706;
+    --surface: #121412;
+    --surface-2: #1c1f1a;
+    --ink: #eef1e6;
+    --ink-dim: #9aa38f;
+    --line: #2a2e26;
+    --accent: #8fc17a;
+    --accent-soft: #1b2a17;
+    --accent-ink: #0a0f08;
+    --brass: #d4b06a;
+    --brass-soft: #2c2311;
+    --danger: #e2896a;
+    --danger-soft: #2c1912;
+    --good: #86cf95;
+    --good-soft: #16261b;
+    --warn: #e0c470;
+    --warn-soft: #2c2410;
+    --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 12px 34px -16px rgba(0,0,0,0.85);
     color-scheme: dark;
   }
 
@@ -130,11 +130,31 @@
     font-size: 0.95rem;
     max-width: 46ch;
   }
+  header.top .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   header.top .clock {
     text-align: right;
     color: var(--ink-dim);
     font-size: 0.85rem;
   }
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .theme-toggle:active { background: var(--surface-2); }
   header.top .clock .day {
     display: block;
     color: var(--ink);
@@ -413,6 +433,29 @@
   }
   .completed-section[open] > summary::before { transform: rotate(90deg); }
   .completed-section .list { margin-top: 4px; }
+  .completed-groups { margin-top: 12px; }
+  .completed-group { margin-bottom: 20px; }
+  .completed-group:last-child { margin-bottom: 0; }
+  .completed-subheading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink-dim);
+  }
+  .completed-subheading .group-count {
+    font-size: 0.72rem;
+    color: var(--ink);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 2px 8px;
+    text-transform: none;
+    letter-spacing: normal;
+  }
 
   .task-row, .room-card {
     background: var(--surface);
@@ -423,12 +466,16 @@
     padding: 0;
   }
   /* Priority colors the left edge of a task row so it reads at a glance
-     without opening it. Overdue always wins over priority. */
+     without opening it. Overdue always wins over priority, and washes the
+     whole row red so it's unmissable in the list. */
   .task-row[data-priority="Low"] { border-left-color: var(--warn); }
   .task-row[data-priority="Medium"] { border-left-color: var(--accent); }
   .task-row[data-priority="High"] { border-left-color: var(--brass); }
   .task-row[data-priority="Urgent"] { border-left-color: var(--danger); }
-  .task-row.overdue { border-left-color: var(--danger); }
+  .task-row.overdue {
+    background: var(--danger-soft);
+    border-left-color: var(--danger);
+  }
 
   /* Task rows and room cards are collapsible <details> — a compact summary
      row is always visible; the editable grid and extra detail sections only
@@ -476,10 +523,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .task-row > summary .tcs-status,
-  .task-row > summary .tcs-overdue {
-    flex-shrink: 0;
   }
   .task-row > summary .tcs-chevron,
   .room-card > summary .rcs-chevron {
@@ -866,13 +909,140 @@
   }
   .room-card:not([data-local-editing="true"]) .grid [contenteditable="true"],
   .room-card:not([data-local-editing="true"]) .grid input[type="date"],
-  .room-card:not([data-local-editing="true"]) .grid input[type="time"] {
+  .room-card:not([data-local-editing="true"]) .grid input[type="time"],
+  .room-card:not([data-local-editing="true"]) .grid .time-picker {
     pointer-events: none;
     opacity: 0.75;
   }
   .room-card[data-local-editing="true"] {
     border-color: var(--accent);
   }
+
+  .room-status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .room-status-header h3 {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .share-room-btn {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .share-room-btn:active { background: var(--accent); color: var(--accent-ink); }
+
+  .room-status-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .room-summary-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(10, 14, 8, 0.6);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 14px;
+    overflow-y: auto;
+  }
+  .room-summary-overlay[hidden] { display: none; }
+  .room-summary-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 640px;
+    padding: 20px;
+  }
+  .room-summary-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .room-summary-head h3 {
+    margin: 0 0 3px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .room-summary-timestamp {
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    font-family: "JetBrains Mono", monospace;
+  }
+  .room-summary-close {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .room-summary-close:active { background: var(--surface-2); }
+  .room-summary-empty {
+    padding: 20px 4px;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .rs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .rs-row[data-state="Occupied"] { border-left-color: var(--danger); }
+  .rs-row[data-state="Vacant"] { border-left-color: var(--good); }
+  .rs-left { min-width: 0; }
+  .rs-room {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .rs-detail {
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+    margin-top: 2px;
+  }
+  .rs-right { flex-shrink: 0; }
 
   .room-board {
     display: grid;
@@ -943,9 +1113,12 @@
       <h1>Staff Capt Asst</h1>
       <p>My virtual assistant</p>
     </div>
-    <div class="clock">
-      <span class="day" id="clockDay">—</span>
-      <span id="clockTime">—</span>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark theme">🌙</button>
+      <div class="clock">
+        <span class="day" id="clockDay">—</span>
+        <span id="clockTime">—</span>
+      </div>
     </div>
   </header>
 
@@ -1072,8 +1245,31 @@
 
     <details class="completed-section">
       <summary class="group-heading">Completed Tasks <span class="group-count mono" id="count-Completed">0</span></summary>
-      <div class="list" id="taskList-Completed">
-        <p class="empty-note" data-empty-for="Completed">Nothing completed yet.</p>
+      <div class="completed-groups">
+        <div class="completed-group" data-category="Bungalow">
+          <h4 class="completed-subheading">Bungalow <span class="group-count mono" id="count-Completed-Bungalow">0</span></h4>
+          <div class="list" id="taskList-Completed-Bungalow">
+            <p class="empty-note" data-empty-for="Completed-Bungalow">No completed Bungalow tasks yet.</p>
+          </div>
+        </div>
+        <div class="completed-group" data-category="Mess">
+          <h4 class="completed-subheading">Mess <span class="group-count mono" id="count-Completed-Mess">0</span></h4>
+          <div class="list" id="taskList-Completed-Mess">
+            <p class="empty-note" data-empty-for="Completed-Mess">No completed Mess tasks yet.</p>
+          </div>
+        </div>
+        <div class="completed-group" data-category="AQBranch">
+          <h4 class="completed-subheading">AQ Branch <span class="group-count mono" id="count-Completed-AQBranch">0</span></h4>
+          <div class="list" id="taskList-Completed-AQBranch">
+            <p class="empty-note" data-empty-for="Completed-AQBranch">No completed AQ Branch tasks yet.</p>
+          </div>
+        </div>
+        <div class="completed-group" data-category="Other">
+          <h4 class="completed-subheading">Other <span class="group-count mono" id="count-Completed-Other">0</span></h4>
+          <div class="list" id="taskList-Completed-Other">
+            <p class="empty-note" data-empty-for="Completed-Other">No other completed tasks yet.</p>
+          </div>
+        </div>
       </div>
     </details>
   </section>
@@ -1130,7 +1326,11 @@
       <button type="button" class="more-toggle" id="roomMoreToggle">+ contact, dates &amp; times, reception, mess waiter, meals, gifts</button>
       <div class="more-fields" id="roomMoreFields">
         <div>
-          <label>Rank / unit / contact</label>
+          <label>Unit</label>
+          <input type="text" id="roomUnit">
+        </div>
+        <div>
+          <label>Contact</label>
           <input type="text" id="roomContact">
         </div>
         <div>
@@ -1178,6 +1378,14 @@
       </div>
     </div>
 
+    <div class="room-status-header">
+      <h3>Room status</h3>
+      <div class="room-status-actions">
+        <button type="button" class="share-room-btn" id="roomSummaryBtn">Room summary</button>
+        <button type="button" class="share-room-btn" id="shareRoomStatusBtn">Share room status</button>
+      </div>
+    </div>
+
     <div class="room-board" id="roomBoard" artifact-local></div>
 
     <div class="list" id="roomList">
@@ -1191,7 +1399,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 1</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1248,7 +1457,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">VIP 2</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1305,7 +1515,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 1</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1362,7 +1573,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 2</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1419,7 +1631,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 3</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1476,7 +1689,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 4</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1533,7 +1747,8 @@
           <div><span class="field-label">Room</span><div class="task-text" contenteditable="true" data-placeholder="Room #">Room 5</div></div>
           <div><span class="field-label">Occupant</span><div class="occupant-field" contenteditable="true" data-placeholder="Vacant"></div></div>
           <div><span class="field-label">Guests</span><div class="guests-field" contenteditable="true" data-placeholder="1"></div></div>
-          <div><span class="field-label">Rank / unit / contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Unit</span><div class="unit-field" contenteditable="true" data-placeholder="—"></div></div>
+          <div><span class="field-label">Contact</span><div class="contact-field" contenteditable="true" data-placeholder="—"></div></div>
           <div><span class="field-label">Check-in</span><div class="datetime-pair"><input type="date" class="date-cell checkin-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkin-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
@@ -1581,10 +1796,23 @@
         </details>
       </details>
     </div>
+
+    <div class="room-summary-overlay" id="roomSummaryOverlay" artifact-local hidden>
+      <div class="room-summary-card">
+        <div class="room-summary-head">
+          <div>
+            <h3>Room summary</h3>
+            <div class="room-summary-timestamp" id="roomSummaryTimestamp"></div>
+          </div>
+          <button type="button" class="room-summary-close" id="roomSummaryClose" aria-label="Close">✕</button>
+        </div>
+        <div id="roomSummaryBody"></div>
+      </div>
+    </div>
   </section>
 
   <footer class="foot">
-    Changes save automatically for you. Automatic check-ins go out at 6 AM, 1 PM, 6 PM and 9 PM (Dhaka time) summarising anything overdue or unresolved.
+    Changes save automatically for you.
   </footer>
 </div>
 
@@ -1595,6 +1823,27 @@
   // ---------- capability probe (best-effort, page works either way) ----------
   if (window.claude && typeof window.claude.use === "function") {
     window.claude.use("artifact").catch(function () {});
+  }
+
+  // ---------- theme (light/dark toggle, remembered per device) ----------
+  var THEME_KEY = "staffCaptAsstTheme";
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    if (theme === "dark") root.setAttribute("data-theme", "dark");
+    else root.setAttribute("data-theme", "light");
+    var btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+  var storedTheme = null;
+  try { storedTheme = localStorage.getItem(THEME_KEY); } catch (err) { }
+  applyTheme(storedTheme === "light" ? "light" : "dark");
+  var themeToggleBtn = document.getElementById("themeToggle");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (err) { }
+    });
   }
 
   // ---------- tabs (local per viewer) ----------
@@ -1665,7 +1914,7 @@
     var statusChip = row.querySelector(".status-chip");
     var cat = catChip ? catChip.getAttribute("data-state") : "Other";
     var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
-    var containerId = status === "Done" ? "taskList-Completed" : ("taskList-" + categorySlug(cat));
+    var containerId = status === "Done" ? ("taskList-Completed-" + categorySlug(cat)) : ("taskList-" + categorySlug(cat));
     var target = document.getElementById(containerId) || document.getElementById("taskList-Other");
     if (target && row.parentElement !== target) target.appendChild(row);
   }
@@ -1680,13 +1929,8 @@
     rowSummary.className = "task-row-summary";
     rowSummary.innerHTML =
       '<span class="tcs-left"><span class="tcs-task"></span><span class="tcs-meta"></span></span>' +
-      '<span class="overdue-badge tcs-overdue">Overdue</span>' +
-      '<span class="chip tcs-status" data-state="Pending">Pending</span>' +
       '<span class="tcs-chevron">▸</span>';
     rowSummary.querySelector(".tcs-task").textContent = data.task || "Untitled task";
-    var tcsStatusInit = rowSummary.querySelector(".tcs-status");
-    tcsStatusInit.setAttribute("data-state", data.status || "Pending");
-    tcsStatusInit.textContent = data.status || "Pending";
     row.appendChild(rowSummary);
 
     var grid = document.createElement("div");
@@ -1850,13 +2094,8 @@
     rowSummary.className = "task-row-summary";
     rowSummary.innerHTML =
       '<span class="tcs-left"><span class="tcs-task"></span><span class="tcs-meta"></span></span>' +
-      '<span class="overdue-badge tcs-overdue">Overdue</span>' +
-      '<span class="chip tcs-status" data-state="Pending">Pending</span>' +
       '<span class="tcs-chevron">▸</span>';
     rowSummary.querySelector(".tcs-task").textContent = data.task || "Untitled task";
-    var tcsStatusInitP = rowSummary.querySelector(".tcs-status");
-    tcsStatusInitP.setAttribute("data-state", data.status || "Pending");
-    tcsStatusInitP.textContent = data.status || "Pending";
     row.appendChild(rowSummary);
 
     var grid = document.createElement("div");
@@ -2335,9 +2574,13 @@
     guestsCell.classList.add("guests-field");
     var guestsWrap = wrap("Guests", guestsCell);
 
+    var unitCell = ce(data.unit, "—");
+    unitCell.classList.add("unit-field");
+    var unitWrap = wrap("Unit", unitCell);
+
     var contactCell = ce(data.contact, "—");
     contactCell.classList.add("contact-field");
-    var contactWrap = wrap("Rank / unit / contact", contactCell);
+    var contactWrap = wrap("Contact", contactCell);
 
     var checkinCell = document.createElement("input");
     checkinCell.type = "date";
@@ -2388,6 +2631,7 @@
     grid.appendChild(roomWrap);
     grid.appendChild(occWrap);
     grid.appendChild(guestsWrap);
+    grid.appendChild(unitWrap);
     grid.appendChild(contactWrap);
     grid.appendChild(checkinWrap);
     grid.appendChild(checkoutWrap);
@@ -2575,6 +2819,31 @@
     return found;
   }
 
+  // "+ Add room" just creates a new, empty, vacant room slot on the board —
+  // no guest details attached. Suggests the next "Room N" number so adding
+  // a run of rooms (6, 7, 8...) is a quick OK, but the name is fully
+  // editable so any custom room name (e.g. "VIP 3") works too.
+  function addBlankRoom(boardEntries) {
+    var existingNumbers = (boardEntries || [])
+      .map(function (e) { return e.name; })
+      .map(function (n) { var m = /^Room (\d+)$/i.exec(n || ""); return m ? parseInt(m[1], 10) : null; })
+      .filter(function (n) { return n !== null; });
+    var nextNum = existingNumbers.length ? Math.max.apply(null, existingNumbers) + 1 : 1;
+    var suggested = "Room " + nextNum;
+    var name = window.prompt("Name the new room:", suggested);
+    if (name === null) return;
+    name = name.trim();
+    if (!name) return;
+    if (findRoomCardByName(name)) {
+      alert("A room named \"" + name + "\" already exists.");
+      return;
+    }
+    var emptyNote = document.getElementById("roomEmpty");
+    if (emptyNote) emptyNote.remove();
+    document.getElementById("roomList").appendChild(buildRoomCard({ room: name, status: "Vacant" }));
+    recompute();
+  }
+
   // Jumps the composer into "allot this room" mode — called from a room-board
   // click. A vacant box adds itself to the multi-select (additive, so several
   // board clicks build up one guest's room list); "+ Add room" primes the
@@ -2633,6 +2902,7 @@
     if (existing) {
       if (d.occupant) existing.querySelector(".occupant-field").textContent = d.occupant;
       if (d.guests) existing.querySelector(".guests-field").textContent = d.guests;
+      if (d.unit) existing.querySelector(".unit-field").textContent = d.unit;
       if (d.contact) existing.querySelector(".contact-field").textContent = d.contact;
       var checkinEl = existing.querySelector(".checkin-cell");
       if (d.checkinISO && checkinEl) { checkinEl.value = d.checkinISO; checkinEl.setAttribute("data-iso", d.checkinISO); }
@@ -2677,6 +2947,7 @@
         room: room,
         occupant: d.occupant,
         guests: d.guests,
+        unit: d.unit,
         contact: d.contact,
         checkinISO: d.checkinISO,
         checkoutISO: d.checkoutISO,
@@ -2703,6 +2974,7 @@
   function addRoom() {
     var occupant = document.getElementById("roomOccupant").value.trim();
     var guests = document.getElementById("roomGuests").value.trim();
+    var unit = document.getElementById("roomUnit").value.trim();
     var contact = document.getElementById("roomContact").value.trim();
     var checkinISO = document.getElementById("roomCheckin").value;
     var checkoutISO = document.getElementById("roomCheckout").value;
@@ -2735,7 +3007,7 @@
 
     roomsToAllot.forEach(function (room) {
       applyAllotment(room, {
-        occupant: occupant, guests: guests, contact: contact,
+        occupant: occupant, guests: guests, unit: unit, contact: contact,
         checkinISO: checkinISO, checkoutISO: checkoutISO,
         checkinTime: checkinTime, checkoutTime: checkoutTime,
         receivers: receivers.slice(), waiter: waiter,
@@ -2747,6 +3019,7 @@
     document.getElementById("roomInput").value = "";
     document.getElementById("roomOccupant").value = "";
     document.getElementById("roomGuests").value = "";
+    document.getElementById("roomUnit").value = "";
     document.getElementById("roomContact").value = "";
     document.getElementById("roomCheckin").value = "";
     document.getElementById("roomCheckout").value = "";
@@ -2794,7 +3067,10 @@
     { key: "Mess", id: "taskList-Mess", emptyText: "No Mess tasks yet." },
     { key: "AQBranch", id: "taskList-AQBranch", emptyText: "No AQ Branch tasks yet." },
     { key: "Other", id: "taskList-Other", emptyText: "No other tasks yet." },
-    { key: "Completed", id: "taskList-Completed", emptyText: "Nothing completed yet." }
+    { key: "Completed-Bungalow", id: "taskList-Completed-Bungalow", emptyText: "No completed Bungalow tasks yet." },
+    { key: "Completed-Mess", id: "taskList-Completed-Mess", emptyText: "No completed Mess tasks yet." },
+    { key: "Completed-AQBranch", id: "taskList-Completed-AQBranch", emptyText: "No completed AQ Branch tasks yet." },
+    { key: "Completed-Other", id: "taskList-Completed-Other", emptyText: "No other completed tasks yet." }
   ];
 
   // ---------- task sort (local per viewer — see the sort-row's artifact-local wrapper) ----------
@@ -2840,28 +3116,18 @@
 
   // ---------- recompute stats + overdue flags (runs for every viewer, from shared data already in the DOM) ----------
   // Mirrors the live (editable) task fields onto the collapsed summary bar —
-  // task text, status chip, priority color, and a compact assignee/deadline
-  // line — same idea as the room-card rcs-* mirroring below.
+  // just the task heading and who it's assigned to. Status, deadline, and
+  // priority stay one tap away in the expanded grid; overdue is instead
+  // shown by washing the whole row red (see .task-row.overdue in the CSS).
   function mirrorTaskRowSummary(row, status, iso) {
     var priorityChip = row.querySelector(".priority-chip");
     row.setAttribute("data-priority", priorityChip ? priorityChip.getAttribute("data-state") : "Low");
     var taskCell = row.querySelector(".task-text");
     var tcsTask = row.querySelector(".tcs-task");
     if (tcsTask) tcsTask.textContent = (taskCell && taskCell.textContent.trim()) || "Untitled task";
-    var tcsStatus = row.querySelector(".tcs-status");
-    if (tcsStatus) {
-      tcsStatus.setAttribute("data-state", status);
-      tcsStatus.textContent = status;
-    }
     var assigneeCell = row.querySelector(".assignee-field");
     var tcsMeta = row.querySelector(".tcs-meta");
-    if (tcsMeta) {
-      var metaParts = [];
-      var assigneeName = assigneeCell ? assigneeCell.textContent.trim() : "";
-      if (assigneeName) metaParts.push(assigneeName);
-      if (iso) metaParts.push("Due " + fmtDate(iso));
-      tcsMeta.textContent = metaParts.join(" · ");
-    }
+    if (tcsMeta) tcsMeta.textContent = assigneeCell ? assigneeCell.textContent.trim() : "";
   }
 
   function recompute() {
@@ -2900,6 +3166,17 @@
         existingEmpty.remove();
       }
     });
+
+    // the "Completed Tasks" toggle shows one combined count across its four
+    // per-category sub-groups
+    var completedTotalEl = document.getElementById("count-Completed");
+    if (completedTotalEl) {
+      var completedTotal = ["Bungalow", "Mess", "AQBranch", "Other"].reduce(function (sum, key) {
+        var el = document.getElementById("taskList-Completed-" + key);
+        return sum + (el ? el.querySelectorAll(".task-row").length : 0);
+      }, 0);
+      completedTotalEl.textContent = completedTotal;
+    }
 
     applySort();
 
@@ -3022,7 +3299,7 @@
       addTile.type = "button";
       addTile.className = "room-box is-add";
       addTile.textContent = "+ Add room";
-      addTile.addEventListener("click", function () { startRoomAllotment("__new__"); });
+      addTile.addEventListener("click", function () { addBlankRoom(boardEntries); });
       boardEl.appendChild(addTile);
     }
 
@@ -3085,6 +3362,142 @@
     }
   });
 
+  // ---------- share room status (one-off snapshot, via the phone's own share sheet) ----------
+  function buildRoomStatusText() {
+    var cards = document.querySelectorAll("#roomList .room-card");
+    var lines = [];
+    cards.forEach(function (card) {
+      var nameEl = card.querySelector(".task-text");
+      var room = (nameEl && nameEl.textContent.trim()) || "Room";
+      var occEl = card.querySelector(".occupant-field");
+      var occupant = occEl ? occEl.textContent.trim() : "";
+      var statusChip = card.querySelector(".status-chip");
+      var status = statusChip ? statusChip.getAttribute("data-state") : "Vacant";
+      var guestsEl = card.querySelector(".guests-field");
+      var guests = guestsEl ? guestsEl.textContent.trim() : "";
+      var checkinCell = card.querySelector(".checkin-cell");
+      var checkoutCell = card.querySelector(".checkout-cell");
+      var checkinISO = checkinCell ? checkinCell.getAttribute("data-iso") : "";
+      var checkoutISO = checkoutCell ? checkoutCell.getAttribute("data-iso") : "";
+
+      var line = room + " — " + (occupant || "Vacant");
+      if (occupant && guests) line += " (" + guests + " guest" + (guests === "1" ? "" : "s") + ")";
+      line += " — " + status;
+      if (occupant && checkinISO) line += " · In: " + fmtDate(checkinISO);
+      if (occupant && checkoutISO) line += " · Out: " + fmtDate(checkoutISO);
+      lines.push(line);
+    });
+    var header = "Room status — " + fmtDate(todayISO()) + " " + nowHHMM() + " Dhaka";
+    return lines.length ? (header + "\n\n" + lines.join("\n")) : (header + "\n\nNo rooms recorded yet.");
+  }
+
+  function shareRoomStatus() {
+    var text = buildRoomStatusText();
+    if (navigator.share) {
+      navigator.share({ title: "Room status", text: text }).catch(function () {
+        // user cancelled the share sheet, or the platform rejected it — nothing to do
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        alert("Sharing isn't available here, so the room status was copied to your clipboard instead — paste it wherever you like.");
+      }, function () {
+        alert(text);
+      });
+    } else {
+      alert(text);
+    }
+  }
+  var shareRoomStatusBtn = document.getElementById("shareRoomStatusBtn");
+  if (shareRoomStatusBtn) shareRoomStatusBtn.addEventListener("click", shareRoomStatus);
+
+  // ---------- room summary (full-screen view, meant to be screenshotted) ----------
+  function renderRoomSummaryOverlay() {
+    var cards = document.querySelectorAll("#roomList .room-card");
+    var body = document.getElementById("roomSummaryBody");
+    if (!body) return;
+    body.textContent = "";
+
+    if (!cards.length) {
+      var empty = document.createElement("div");
+      empty.className = "room-summary-empty";
+      empty.textContent = "No rooms recorded yet.";
+      body.appendChild(empty);
+    } else {
+      cards.forEach(function (card) {
+        var nameEl = card.querySelector(".task-text");
+        var room = (nameEl && nameEl.textContent.trim()) || "Room";
+        var occEl = card.querySelector(".occupant-field");
+        var occupant = occEl ? occEl.textContent.trim() : "";
+        var statusChip = card.querySelector(".status-chip");
+        var status = statusChip ? statusChip.getAttribute("data-state") : "Vacant";
+        var guestsEl = card.querySelector(".guests-field");
+        var guests = guestsEl ? guestsEl.textContent.trim() : "";
+        var checkinCell = card.querySelector(".checkin-cell");
+        var checkoutCell = card.querySelector(".checkout-cell");
+        var checkinISO = checkinCell ? checkinCell.getAttribute("data-iso") : "";
+        var checkoutISO = checkoutCell ? checkoutCell.getAttribute("data-iso") : "";
+
+        var row = document.createElement("div");
+        row.className = "rs-row";
+        row.setAttribute("data-state", status || "Vacant");
+
+        var left = document.createElement("div");
+        left.className = "rs-left";
+
+        var roomEl = document.createElement("div");
+        roomEl.className = "rs-room";
+        roomEl.textContent = room;
+        left.appendChild(roomEl);
+
+        var detailBits = [occupant || "Vacant"];
+        if (occupant && guests) detailBits.push(guests + " guest" + (guests === "1" ? "" : "s"));
+        if (occupant && checkinISO) detailBits.push("In: " + fmtDate(checkinISO));
+        if (occupant && checkoutISO) detailBits.push("Out: " + fmtDate(checkoutISO));
+        var detailEl = document.createElement("div");
+        detailEl.className = "rs-detail";
+        detailEl.textContent = detailBits.join(" · ");
+        left.appendChild(detailEl);
+
+        row.appendChild(left);
+
+        var right = document.createElement("div");
+        right.className = "rs-right";
+        var chip = document.createElement("span");
+        chip.className = "chip";
+        chip.setAttribute("data-state", status || "Vacant");
+        chip.textContent = status || "Vacant";
+        right.appendChild(chip);
+        row.appendChild(right);
+
+        body.appendChild(row);
+      });
+    }
+
+    var ts = document.getElementById("roomSummaryTimestamp");
+    if (ts) ts.textContent = fmtDate(todayISO()) + " " + nowHHMM() + " Dhaka";
+  }
+
+  function openRoomSummary() {
+    renderRoomSummaryOverlay();
+    var overlay = document.getElementById("roomSummaryOverlay");
+    if (overlay) overlay.removeAttribute("hidden");
+  }
+
+  function closeRoomSummary() {
+    var overlay = document.getElementById("roomSummaryOverlay");
+    if (overlay) overlay.setAttribute("hidden", "");
+  }
+
+  var roomSummaryBtn = document.getElementById("roomSummaryBtn");
+  if (roomSummaryBtn) roomSummaryBtn.addEventListener("click", openRoomSummary);
+  var roomSummaryClose = document.getElementById("roomSummaryClose");
+  if (roomSummaryClose) roomSummaryClose.addEventListener("click", closeRoomSummary);
+  var roomSummaryOverlayEl = document.getElementById("roomSummaryOverlay");
+  if (roomSummaryOverlayEl) {
+    roomSummaryOverlayEl.addEventListener("click", function (e) {
+      if (e.target === roomSummaryOverlayEl) closeRoomSummary();
+    });
+  }
 
   // ---------- localStorage persistence (this self-hosted copy only) ----------
   var STORAGE_KEY = "staff-capt-asst-v1";
@@ -3142,6 +3555,7 @@
         room: textOf(card.querySelector(".task-text")),
         occupant: textOf(card.querySelector(".occupant-field")),
         guests: textOf(card.querySelector(".guests-field")),
+        unit: textOf(card.querySelector(".unit-field")),
         contact: textOf(card.querySelector(".contact-field")),
         checkinISO: checkinCell ? checkinCell.getAttribute("data-iso") || "" : "",
         checkoutISO: checkoutCell ? checkoutCell.getAttribute("data-iso") || "" : "",
