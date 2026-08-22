@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
 <title>Staff Capt Asst</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3f6b3f">
@@ -6,7 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Staff Capt Asst">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,12 +123,24 @@
     margin-bottom: 22px;
     flex-wrap: wrap;
   }
-  header.top .title-block h1 {
+  header.top .title-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header.top .title-block .crest {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+  }
+  header.top .title-block .title-text h1 {
     font-size: clamp(2rem, 5vw, 2.7rem);
     margin: 0 0 2px;
     letter-spacing: 0.01em;
   }
-  header.top .title-block p {
+  header.top .title-block .title-text p {
     margin: 0;
     color: var(--ink-dim);
     font-size: 0.95rem;
@@ -546,7 +562,7 @@
     align-items: center;
   }
   .personal-row .grid {
-    grid-template-columns: 2fr 0.9fr auto auto auto;
+    grid-template-columns: 2fr 0.9fr auto auto auto auto;
   }
   .sort-row {
     display: flex;
@@ -742,6 +758,33 @@
     font-size: 0.72rem;
   }
   .remove-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  .complete-btn {
+    background: none;
+    border: 1px solid var(--good);
+    color: var(--good);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .complete-btn:hover { background: var(--good-soft); }
+  .delete-icon-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    font-size: 0.85rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .delete-icon-btn:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
 
   details.more {
     margin-top: 10px;
@@ -1110,8 +1153,11 @@
 <div class="wrap">
   <header class="top">
     <div class="title-block">
-      <h1>Staff Capt Asst</h1>
-      <p>My virtual assistant</p>
+      <img class="crest" src="icon-192.png" alt="24 Artillery Brigade, Guimara Region crest">
+      <div class="title-text">
+        <h1>Staff Capt Asst</h1>
+        <p>My virtual assistant</p>
+      </div>
     </div>
     <div class="header-actions">
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark theme">🌙</button>
@@ -1302,6 +1348,13 @@
     <div class="list" id="personalTaskList">
       <p class="empty-note" id="personalEmpty">No personal tasks yet.</p>
     </div>
+
+    <details class="completed-section">
+      <summary class="group-heading">Completed Tasks <span class="group-count mono" id="count-Personal-Completed">0</span></summary>
+      <div class="list" id="personalTaskList-Completed">
+        <p class="empty-note" data-empty-for="Personal-Completed">No completed personal tasks yet.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ROOMS PANEL -->
@@ -1866,7 +1919,10 @@
     var dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "Asia/Dhaka" });
     var timeFmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" });
     document.getElementById("clockDay").textContent = dayFmt.format(now);
-    document.getElementById("clockTime").textContent = timeFmt.format(now) + " Dhaka";
+    // label reads "Guimara" (the local name for the app's home station) —
+    // the clock itself still runs on the Asia/Dhaka timeZone above, since
+    // that's the real IANA zone Guimara keeps time in.
+    document.getElementById("clockTime").textContent = timeFmt.format(now) + " Guimara";
   }
   tick();
   setInterval(tick, 30000);
@@ -1916,6 +1972,14 @@
     var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
     var containerId = status === "Done" ? ("taskList-Completed-" + categorySlug(cat)) : ("taskList-" + categorySlug(cat));
     var target = document.getElementById(containerId) || document.getElementById("taskList-Other");
+    if (target && row.parentElement !== target) target.appendChild(row);
+  }
+  // Same idea for personal tasks: no segments there, just active vs Completed.
+  function refilePersonalTaskRow(row) {
+    var statusChip = row.querySelector(".status-chip");
+    var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
+    var containerId = status === "Done" ? "personalTaskList-Completed" : "personalTaskList";
+    var target = document.getElementById(containerId);
     if (target && row.parentElement !== target) target.appendChild(row);
   }
 
@@ -2004,13 +2068,42 @@
     var sStates = ["Pending", "In Progress", "Done"];
     statusChip.setAttribute("data-state", data.status || "Pending");
     statusChip.textContent = data.status || "Pending";
-    statusChip.addEventListener("click", function () {
-      var idx = sStates.indexOf(statusChip.getAttribute("data-state"));
-      var next = sStates[(idx + 1) % sStates.length];
+
+    var completeBtn = document.createElement("button");
+    completeBtn.type = "button";
+    completeBtn.className = "complete-btn";
+    completeBtn.textContent = (data.status === "Done") ? "Reopen" : "Mark complete";
+
+    function applyTaskStatus(next) {
       statusChip.setAttribute("data-state", next);
       statusChip.textContent = next;
+      completeBtn.textContent = next === "Done" ? "Reopen" : "Mark complete";
       refileTaskRow(row);
       recompute();
+    }
+    statusChip.addEventListener("click", function () {
+      var idx = sStates.indexOf(statusChip.getAttribute("data-state"));
+      applyTaskStatus(sStates[(idx + 1) % sStates.length]);
+    });
+    // The main way a task leaves the active list is by being marked complete
+    // (it then lives under Completed Tasks, and can be reopened from there
+    // the same way). Deleting it outright is still possible via the icon
+    // button below, but only after an explicit confirmation.
+    completeBtn.addEventListener("click", function () {
+      applyTaskStatus(statusChip.getAttribute("data-state") === "Done" ? "Pending" : "Done");
+    });
+
+    var deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "delete-icon-btn";
+    deleteBtn.setAttribute("aria-label", "Delete task");
+    deleteBtn.title = "Delete task";
+    deleteBtn.textContent = "🗑";
+    deleteBtn.addEventListener("click", function () {
+      if (window.confirm("Delete this task? This can't be undone.")) {
+        row.remove();
+        recompute();
+      }
     });
 
     var overdueBadge = document.createElement("span");
@@ -2018,17 +2111,10 @@
     overdueBadge.textContent = "Overdue";
 
     var actions = document.createElement("div");
-    var removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "remove-btn";
-    removeBtn.textContent = "Remove";
-    removeBtn.addEventListener("click", function () {
-      row.remove();
-      recompute();
-    });
     actions.appendChild(statusChip);
     actions.appendChild(overdueBadge);
-    actions.appendChild(removeBtn);
+    actions.appendChild(completeBtn);
+    actions.appendChild(deleteBtn);
 
     grid.appendChild(taskWrap);
     grid.appendChild(givenByWrap);
@@ -2135,24 +2221,49 @@
     var statusChip = document.createElement("button");
     statusChip.type = "button";
     statusChip.className = "chip status-chip";
+    var pSStates = ["Pending", "In Progress", "Done"];
     statusChip.setAttribute("data-state", data.status || "Pending");
     statusChip.textContent = data.status || "Pending";
-    cycleChip(statusChip, ["Pending", "In Progress", "Done"]);
 
-    var removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "remove-btn";
-    removeBtn.textContent = "Remove";
-    removeBtn.addEventListener("click", function () {
-      row.remove();
+    var completeBtn = document.createElement("button");
+    completeBtn.type = "button";
+    completeBtn.className = "complete-btn";
+    completeBtn.textContent = (data.status === "Done") ? "Reopen" : "Mark complete";
+
+    function applyPersonalTaskStatus(next) {
+      statusChip.setAttribute("data-state", next);
+      statusChip.textContent = next;
+      completeBtn.textContent = next === "Done" ? "Reopen" : "Mark complete";
+      refilePersonalTaskRow(row);
       recompute();
+    }
+    statusChip.addEventListener("click", function () {
+      var idx = pSStates.indexOf(statusChip.getAttribute("data-state"));
+      applyPersonalTaskStatus(pSStates[(idx + 1) % pSStates.length]);
+    });
+    completeBtn.addEventListener("click", function () {
+      applyPersonalTaskStatus(statusChip.getAttribute("data-state") === "Done" ? "Pending" : "Done");
+    });
+
+    var deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "delete-icon-btn";
+    deleteBtn.setAttribute("aria-label", "Delete task");
+    deleteBtn.title = "Delete task";
+    deleteBtn.textContent = "🗑";
+    deleteBtn.addEventListener("click", function () {
+      if (window.confirm("Delete this task? This can't be undone.")) {
+        row.remove();
+        recompute();
+      }
     });
 
     grid.appendChild(taskWrap);
     grid.appendChild(deadlineWrap);
     grid.appendChild(priorityChip);
     grid.appendChild(statusChip);
-    grid.appendChild(removeBtn);
+    grid.appendChild(completeBtn);
+    grid.appendChild(deleteBtn);
     row.appendChild(grid);
 
     var details = document.createElement("details");
@@ -3180,7 +3291,7 @@
 
     applySort();
 
-    var personalRows = document.querySelectorAll("#personalTaskList .task-row");
+    var personalRows = document.querySelectorAll("#panel-personal .task-row");
     personalRows.forEach(function (row) {
       var statusChip = row.querySelector(".status-chip");
       var status = statusChip ? statusChip.getAttribute("data-state") : "Pending";
@@ -3189,15 +3300,35 @@
       row.classList.toggle("overdue", !!(status !== "Done" && iso && iso < today));
       mirrorTaskRowSummary(row, status, iso);
     });
+
+    var personalActiveList = document.getElementById("personalTaskList");
+    var personalActiveRows = personalActiveList ? personalActiveList.querySelectorAll(".task-row").length : 0;
     var personalEmptyNote = document.getElementById("personalEmpty");
-    if (!personalRows.length && !personalEmptyNote) {
+    if (!personalActiveRows && !personalEmptyNote) {
       var pp = document.createElement("p");
       pp.className = "empty-note";
       pp.id = "personalEmpty";
       pp.textContent = "No personal tasks yet.";
-      document.getElementById("personalTaskList").appendChild(pp);
-    } else if (personalRows.length && personalEmptyNote) {
+      if (personalActiveList) personalActiveList.appendChild(pp);
+    } else if (personalActiveRows && personalEmptyNote) {
       personalEmptyNote.remove();
+    }
+
+    var personalCompletedList = document.getElementById("personalTaskList-Completed");
+    var personalCompletedRows = personalCompletedList ? personalCompletedList.querySelectorAll(".task-row").length : 0;
+    var personalCompletedCountEl = document.getElementById("count-Personal-Completed");
+    if (personalCompletedCountEl) personalCompletedCountEl.textContent = personalCompletedRows;
+    var personalCompletedEmptyNote = personalCompletedList ? personalCompletedList.querySelector(".empty-note") : null;
+    if (personalCompletedList) {
+      if (!personalCompletedRows && !personalCompletedEmptyNote) {
+        var pc = document.createElement("p");
+        pc.className = "empty-note";
+        pc.setAttribute("data-empty-for", "Personal-Completed");
+        pc.textContent = "No completed personal tasks yet.";
+        personalCompletedList.appendChild(pc);
+      } else if (personalCompletedRows && personalCompletedEmptyNote) {
+        personalCompletedEmptyNote.remove();
+      }
     }
 
     var roomCards = document.querySelectorAll("#roomList .room-card");
@@ -3387,11 +3518,177 @@
       if (occupant && checkoutISO) line += " · Out: " + fmtDate(checkoutISO);
       lines.push(line);
     });
-    var header = "Room status — " + fmtDate(todayISO()) + " " + nowHHMM() + " Dhaka";
+    var header = "Room status — " + fmtDate(todayISO()) + " " + nowHHMM() + " Guimara";
     return lines.length ? (header + "\n\n" + lines.join("\n")) : (header + "\n\nNo rooms recorded yet.");
   }
 
-  function shareRoomStatus() {
+  // ---------- share room status as a picture (JPG), redrawn from the live room data ----------
+  function themeVar(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return (v && v.trim()) || fallback;
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitCanvasText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = text;
+    while (t.length > 1 && ctx.measureText(t + "…").width > maxWidth) t = t.slice(0, -1);
+    return t + "…";
+  }
+  function collectRoomStatusData() {
+    return Array.prototype.map.call(document.querySelectorAll("#roomList .room-card"), function (card) {
+      var nameEl = card.querySelector(".task-text");
+      var occEl = card.querySelector(".occupant-field");
+      var statusChip = card.querySelector(".status-chip");
+      return {
+        room: (nameEl && nameEl.textContent.trim()) || "Room",
+        occupant: occEl ? occEl.textContent.trim() : "",
+        status: statusChip ? statusChip.getAttribute("data-state") : "Vacant"
+      };
+    });
+  }
+
+  // Redraws the room board pills + status list (the "portion" people actually
+  // want to share) onto a canvas, matching the live theme, then exports it as
+  // a JPG — instead of asking people to hand-screenshot the app.
+  function buildRoomStatusCanvas() {
+    var rooms = collectRoomStatusData();
+    var scale = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2) * 1.5;
+    var W = 720;
+
+    var bg = themeVar("--bg", "#0b0d09");
+    var surface = themeVar("--surface", "#121412");
+    var line = themeVar("--line", "#2a2e26");
+    var ink = themeVar("--ink", "#eef1e6");
+    var inkDim = themeVar("--ink-dim", "#9aa38f");
+    var good = themeVar("--good", "#86cf95");
+    var warn = themeVar("--warn", "#e0c470");
+    var danger = themeVar("--danger", "#e2896a");
+    var accentInk = themeVar("--accent-ink", "#0a0f08");
+    var goodSoft = themeVar("--good-soft", "#16261b");
+    var warnSoft = themeVar("--warn-soft", "#2c2410");
+    var dangerSoft = themeVar("--danger-soft", "#2c1912");
+
+    function statusColors(status) {
+      if (status === "Occupied") return { solid: danger, soft: dangerSoft, ink: danger };
+      if (status === "Reserved") return { solid: warn, soft: warnSoft, ink: warn };
+      return { solid: good, soft: goodSoft, ink: good };
+    }
+
+    var pad = 22;
+    var pillW = 100, pillH = 54, pillGap = 10;
+    var perRow = Math.max(1, Math.floor((W - pad * 2 + pillGap) / (pillW + pillGap)));
+    var pillRows = rooms.length ? Math.ceil(rooms.length / perRow) : 0;
+    var pillsHeight = pillRows ? pillRows * pillH + (pillRows - 1) * pillGap : 0;
+
+    var headerH = 58;
+    var rowH = 66, rowGap = 10;
+    var listHeight = rooms.length ? rooms.length * (rowH + rowGap) - rowGap : 34;
+    var sectionGap = 22;
+    var footerH = 26;
+
+    var H = pad + headerH + (rooms.length ? pillsHeight + sectionGap : 0) + listHeight + sectionGap + footerH + pad;
+
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(H * scale);
+    var ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var y = pad;
+    ctx.fillStyle = ink;
+    ctx.font = "700 24px 'Barlow Condensed', sans-serif";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("ROOM STATUS", pad, y + 22);
+    ctx.fillStyle = inkDim;
+    ctx.font = "500 12px 'JetBrains Mono', monospace";
+    var stamp = (fmtDate(todayISO()) + "  " + nowHHMM() + "  REGION OFFRS' MESS, GUIMARA").toUpperCase();
+    ctx.fillText(stamp, pad, y + 42);
+    y += headerH;
+
+    if (rooms.length) {
+      var rowStartY = y;
+      rooms.forEach(function (r, i) {
+        var col = i % perRow, row = Math.floor(i / perRow);
+        var bx = pad + col * (pillW + pillGap);
+        var by = rowStartY + row * (pillH + pillGap);
+        var c = statusColors(r.status);
+        roundRectPath(ctx, bx, by, pillW, pillH, 9);
+        ctx.fillStyle = c.solid;
+        ctx.fill();
+        ctx.fillStyle = accentInk;
+        ctx.font = "700 13px 'Barlow Condensed', sans-serif";
+        var rn = fitCanvasText(ctx, r.room.toUpperCase(), pillW - 12);
+        ctx.fillText(rn, bx + (pillW - ctx.measureText(rn).width) / 2, by + 25);
+        ctx.font = "500 10px 'Public Sans', sans-serif";
+        ctx.globalAlpha = 0.9;
+        var occText = fitCanvasText(ctx, r.occupant || "Vacant", pillW - 12);
+        ctx.fillText(occText, bx + (pillW - ctx.measureText(occText).width) / 2, by + 40);
+        ctx.globalAlpha = 1;
+      });
+      y = rowStartY + pillsHeight + sectionGap;
+    }
+
+    if (rooms.length) {
+      rooms.forEach(function (r) {
+        var c = statusColors(r.status);
+        roundRectPath(ctx, pad, y, W - pad * 2, rowH, 9);
+        ctx.fillStyle = surface;
+        ctx.fill();
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1;
+        roundRectPath(ctx, pad, y, W - pad * 2, rowH, 9);
+        ctx.stroke();
+        ctx.fillStyle = c.solid;
+        ctx.fillRect(pad, y + 8, 4, rowH - 16);
+
+        var textX = pad + 22;
+        ctx.fillStyle = ink;
+        ctx.font = "700 18px 'Barlow Condensed', sans-serif";
+        ctx.fillText(fitCanvasText(ctx, r.room.toUpperCase(), 210), textX, y + 30);
+        ctx.fillStyle = inkDim;
+        ctx.font = "400 14px 'Public Sans', sans-serif";
+        ctx.fillText(fitCanvasText(ctx, r.occupant || "Vacant", 230), textX, y + 49);
+
+        ctx.font = "700 12px 'Public Sans', sans-serif";
+        var label = r.status.toUpperCase();
+        var chipW = ctx.measureText(label).width + 26, chipH = 26;
+        var chipX = W - pad - 16 - chipW, chipY = y + (rowH - chipH) / 2;
+        roundRectPath(ctx, chipX, chipY, chipW, chipH, chipH / 2);
+        ctx.fillStyle = c.soft;
+        ctx.fill();
+        ctx.fillStyle = c.ink;
+        ctx.fillText(label, chipX + 13, chipY + 17);
+
+        y += rowH + rowGap;
+      });
+      y -= rowGap;
+    } else {
+      ctx.fillStyle = inkDim;
+      ctx.font = "400 14px 'Public Sans', sans-serif";
+      ctx.fillText("No rooms recorded yet.", pad, y + 22);
+      y += listHeight;
+    }
+
+    y += sectionGap;
+    ctx.fillStyle = inkDim;
+    ctx.font = "400 12px 'Public Sans', sans-serif";
+    ctx.fillText("Staff Capt Asst — 24 Artillery Brigade, Guimara Region", pad, y);
+
+    return canvas;
+  }
+
+  function shareRoomStatusTextFallback() {
     var text = buildRoomStatusText();
     if (navigator.share) {
       navigator.share({ title: "Room status", text: text }).catch(function () {
@@ -3405,6 +3702,48 @@
       });
     } else {
       alert(text);
+    }
+  }
+
+  function shareRoomStatusImage() {
+    var canvas;
+    try {
+      canvas = buildRoomStatusCanvas();
+    } catch (err) {
+      shareRoomStatusTextFallback();
+      return;
+    }
+    canvas.toBlob(function (blob) {
+      if (!blob) { shareRoomStatusTextFallback(); return; }
+      var fileName = "room-status-" + todayISO() + "-" + nowHHMM().replace(":", "") + ".jpg";
+      var file = null;
+      try { file = new File([blob], fileName, { type: "image/jpeg" }); } catch (err) { file = null; }
+
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "Room status", text: buildRoomStatusText() }).catch(function () {
+          // user cancelled the share sheet — nothing to do
+        });
+        return;
+      }
+      // no share-with-files support here (e.g. desktop browser) — download the JPG instead
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }, "image/jpeg", 0.92);
+  }
+
+  function shareRoomStatus() {
+    // wait for the webfonts to be ready so the exported image doesn't fall
+    // back to a generic system font on the very first share of a session
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(shareRoomStatusImage, shareRoomStatusImage);
+    } else {
+      shareRoomStatusImage();
     }
   }
   var shareRoomStatusBtn = document.getElementById("shareRoomStatusBtn");
@@ -3474,7 +3813,7 @@
     }
 
     var ts = document.getElementById("roomSummaryTimestamp");
-    if (ts) ts.textContent = fmtDate(todayISO()) + " " + nowHHMM() + " Dhaka";
+    if (ts) ts.textContent = fmtDate(todayISO()) + " " + nowHHMM() + " Guimara";
   }
 
   function openRoomSummary() {
@@ -3524,7 +3863,7 @@
     });
   }
   function serializePersonalTasks() {
-    return Array.prototype.map.call(document.querySelectorAll("#personalTaskList .task-row"), function (row) {
+    return Array.prototype.map.call(document.querySelectorAll("#panel-personal .task-row"), function (row) {
       var dc = row.querySelector(".date-cell");
       return {
         task: textOf(row.querySelector(".task-text")),
@@ -3615,10 +3954,13 @@
 
     if (state.personalTasks) {
       var pList = document.getElementById("personalTaskList");
-      if (pList) {
-        pList.innerHTML = "";
-        state.personalTasks.forEach(function (t) { pList.appendChild(buildPersonalTaskRow(t)); });
-      }
+      var pCompletedList = document.getElementById("personalTaskList-Completed");
+      if (pList) pList.innerHTML = "";
+      if (pCompletedList) pCompletedList.innerHTML = "";
+      state.personalTasks.forEach(function (t) {
+        var target = (t.status === "Done" && pCompletedList) ? pCompletedList : pList;
+        if (target) target.appendChild(buildPersonalTaskRow(t));
+      });
     }
 
     if (state.rooms) {
@@ -3635,7 +3977,9 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveState, 400);
   }
-  ["taskGroups", "personalTaskList", "roomList"].forEach(function (id) {
+  ["taskGroups", "personalTaskList", "personalTaskList-Completed", "roomList"].concat(
+    ["Bungalow", "Mess", "AQBranch", "Other"].map(function (k) { return "taskList-Completed-" + k; })
+  ).forEach(function (id) {
     var el = document.getElementById(id);
     if (el) new MutationObserver(scheduleSave).observe(el, { childList: true, subtree: true, attributes: true, characterData: true });
   });
