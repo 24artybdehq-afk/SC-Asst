@@ -330,15 +330,6 @@
   .rms-option:hover { background: var(--surface-2); }
   .rms-option input { width: 16px; height: 16px; accent-color: var(--accent); }
   .rms-empty { padding: 8px; font-size: 0.82rem; color: var(--ink-dim); }
-  input.new-room-input {
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 0.86rem;
-    color: var(--ink);
-    max-width: 180px;
-  }
   .field-row-inline { display: flex; gap: 6px; }
   .field-row-inline input { flex: 1; min-width: 0; }
   .composer .send-btn {
@@ -1374,7 +1365,6 @@
           </button>
           <div class="room-multiselect-panel" id="roomMultiSelectPanel"></div>
         </div>
-        <input type="text" class="new-room-input" id="roomInput" placeholder="+ New room name">
       </div>
       <button type="button" class="more-toggle" id="roomMoreToggle">+ contact, dates &amp; times, reception, mess waiter, meals, gifts</button>
       <div class="more-fields" id="roomMoreFields">
@@ -1867,6 +1857,7 @@
   <footer class="foot">
     Changes save automatically for you.
   </footer>
+
 </div>
 
 <script>
@@ -1923,9 +1914,14 @@
     // the clock itself still runs on the Asia/Dhaka timeZone above, since
     // that's the real IANA zone Guimara keeps time in.
     document.getElementById("clockTime").textContent = timeFmt.format(now) + " Guimara";
+    // room status (Occupied/Reserved/Vacant, and the auto check-out wipe)
+    // is time-derived, so re-run it on the same clock tick — otherwise a
+    // room only updates the next time someone happens to touch the app.
+    if (typeof recompute === "function") recompute();
   }
-  tick();
-  setInterval(tick, 30000);
+  // tick() itself is started further down, once the rest of the script
+  // (recompute() and everything it touches) has finished being defined and
+  // the saved state has been loaded — see the bottom of this script.
 
   // ---------- helpers ----------
   function fmtDate(iso) {
@@ -2986,11 +2982,7 @@
 
   function startRoomAllotment(name) {
     var panel = document.getElementById("roomMultiSelectPanel");
-    var input = document.getElementById("roomInput");
-    if (name === "__new__") {
-      input.value = "";
-      input.focus();
-    } else if (panel) {
+    if (panel) {
       Array.prototype.forEach.call(panel.querySelectorAll("input[type=checkbox]"), function (cb) {
         if (cb.value === name) cb.checked = true;
       });
@@ -3111,9 +3103,7 @@
     var selectedRooms = msPanel
       ? Array.prototype.filter.call(msPanel.querySelectorAll("input[type=checkbox]"), function (cb) { return cb.checked; }).map(function (cb) { return cb.value; })
       : [];
-    var newRoomName = document.getElementById("roomInput").value.trim();
     var roomsToAllot = selectedRooms.slice();
-    if (newRoomName && roomsToAllot.indexOf(newRoomName) === -1) roomsToAllot.push(newRoomName);
     if (!roomsToAllot.length) return;
 
     roomsToAllot.forEach(function (room) {
@@ -3127,7 +3117,6 @@
       });
     });
 
-    document.getElementById("roomInput").value = "";
     document.getElementById("roomOccupant").value = "";
     document.getElementById("roomGuests").value = "";
     document.getElementById("roomUnit").value = "";
@@ -3152,9 +3141,6 @@
   }
   document.getElementById("roomSend").addEventListener("click", addRoom);
   document.getElementById("roomSendBottom").addEventListener("click", addRoom);
-  document.getElementById("roomInput").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") addRoom();
-  });
 
   // ---------- wire pre-rendered room records (the seeded VIP/Room cards, or any served from a prior save) ----------
   document.querySelectorAll("#roomList .room-card").forEach(function (card) {
@@ -3360,6 +3346,35 @@
         if (checkoutISO < today) checkoutPassed = true;
         else if (checkoutISO === today) checkoutPassed = !!checkoutTime && checkoutTime < nowHM;
       }
+
+      // Once check-out time has actually passed for a guest who was
+      // checked in, wipe the whole record back to a blank vacant room —
+      // occupant, guests, reception, meals, gifts, the lot — instead of
+      // just flipping the status badge and leaving the old guest's details
+      // sitting there. Rebuilding via buildRoomCard (rather than clearing
+      // fields one by one) guarantees nothing is left behind.
+      // Skipped while the card is open in "Edit record" mode, so typing in
+      // a check-out date that happens to be in the past (logging a guest
+      // who already left, catching up on paperwork) never wipes the record
+      // out from under someone mid-entry — the auto-wipe only fires once
+      // they've stepped out of edit mode, or from the idle background tick.
+      var isBeingEdited = card.getAttribute("data-local-editing") === "true";
+      if (!isBeingEdited && occupantName && checkinISO && checkoutISO && checkoutPassed) {
+        var roomNameForReset = (card.querySelector(".task-text") && card.querySelector(".task-text").textContent.trim()) || "Room";
+        var freshCard = buildRoomCard({ room: roomNameForReset, status: "Vacant" });
+        card.replaceWith(freshCard);
+        card = freshCard;
+        chip = card.querySelector(".status-chip");
+        occupantEl = card.querySelector(".occupant-field");
+        occupantName = "";
+        checkinInput = card.querySelector(".checkin-cell");
+        checkoutInput = card.querySelector(".checkout-cell");
+        checkinISO = "";
+        checkoutISO = "";
+        checkinArrived = false;
+        checkoutPassed = false;
+      }
+
       if (chip) {
         var derived;
         if (occupantName && checkinISO) {
@@ -3720,7 +3735,9 @@
       try { file = new File([blob], fileName, { type: "image/jpeg" }); } catch (err) { file = null; }
 
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: "Room status", text: buildRoomStatusText() }).catch(function () {
+        // files only — no title/text, so apps like WhatsApp attach just the
+        // picture instead of sending it plus a separate caption message
+        navigator.share({ files: [file] }).catch(function () {
           // user cancelled the share sheet — nothing to do
         });
         return;
@@ -3922,22 +3939,17 @@
     });
   }
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        tasks: serializeTasks(),
-        personalTasks: serializePersonalTasks(),
-        rooms: serializeRooms()
-      }));
-    } catch (err) { }
+  function collectFullState() {
+    return {
+      tasks: serializeTasks(),
+      personalTasks: serializePersonalTasks(),
+      rooms: serializeRooms(),
+      updatedAt: Date.now()
+    };
   }
 
-  function loadState() {
-    var raw;
-    try { raw = localStorage.getItem(STORAGE_KEY); } catch (err) { return; }
-    if (!raw) return;
-    var state;
-    try { state = JSON.parse(raw); } catch (err) { return; }
+  // Pure DOM rebuild from a saved state object — used by loadState() below.
+  function applyFullState(state) {
     if (!state) return;
 
     if (state.tasks) {
@@ -3946,7 +3958,7 @@
         if (el) el.innerHTML = "";
       });
       state.tasks.forEach(function (t) {
-        var containerId = t.status === "Done" ? "taskList-Completed" : ("taskList-" + categorySlug(t.category));
+        var containerId = t.status === "Done" ? ("taskList-Completed-" + categorySlug(t.category)) : ("taskList-" + categorySlug(t.category));
         var container = document.getElementById(containerId) || document.getElementById("taskList-Other");
         container.appendChild(buildTaskRow(t));
       });
@@ -3972,6 +3984,20 @@
     }
   }
 
+  function saveState() {
+    var state = collectFullState();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { }
+  }
+
+  function loadState() {
+    var raw;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (err) { return; }
+    if (!raw) return;
+    var state;
+    try { state = JSON.parse(raw); } catch (err) { return; }
+    applyFullState(state);
+  }
+
   var saveTimer = null;
   function scheduleSave() {
     clearTimeout(saveTimer);
@@ -3992,6 +4018,11 @@
   document.addEventListener("claude:edit", recompute);
   document.addEventListener("DOMContentLoaded", recompute);
   recompute();
+
+  // clock + the time-driven room recompute (see tick() above) start only
+  // now that loadState() and the first recompute() have already run once
+  tick();
+  setInterval(tick, 30000);
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
