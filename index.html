@@ -1902,32 +1902,16 @@
 
   <!-- PREVIOUS OCCUPANTS PANEL -->
   <section class="panel" id="panel-history" data-local-active="false">
-    <div class="composer" artifact-local>
+    <div class="composer history-search-bar" artifact-local>
       <div class="row1">
-        <input type="text" class="main-input" id="historyName" placeholder="Occupant name">
-        <input type="text" class="guests-input" id="historyRoom" placeholder="Room(s)" style="width: 130px;">
-        <button type="button" class="send-btn" id="historySend">Add record</button>
-      </div>
-      <button type="button" class="more-toggle" id="historyMoreToggle">+ duration, gift given</button>
-      <div class="more-fields" id="historyMoreFields">
-        <div>
-          <label>From</label>
-          <input type="date" id="historyFrom">
-        </div>
-        <div>
-          <label>To</label>
-          <input type="date" id="historyTo">
-        </div>
-        <div>
-          <label>Gift given</label>
-          <input type="text" id="historyGift" placeholder="e.g. Brass memento">
-        </div>
-        <button type="button" class="send-btn bottom-send-btn" id="historySendBottom">Add record</button>
+        <input type="text" class="main-input" id="historySearchInput" placeholder="Search previous occupants — name, room, or gift">
+        <button type="button" class="send-btn" id="historySearchBtn">Search</button>
       </div>
     </div>
 
     <div class="list" id="historyList"></div>
-    <p class="empty-note" id="historyEmpty">No previous occupants recorded yet — records are added automatically when a room record is removed, or you can add one by hand above.</p>
+    <p class="empty-note" id="historyEmpty">No previous occupants recorded yet — a record is filed here automatically as soon as a guest checks out.</p>
+    <p class="empty-note" id="historySearchEmpty" style="display: none;">No previous occupants match your search.</p>
   </section>
 
   <footer class="foot">
@@ -2897,11 +2881,30 @@
   }
 
   // ---------- previous occupants (history) ----------
+  // Search is a pure display filter — it hides non-matching rows but never
+  // touches the underlying records, so serializeHistory() below still saves
+  // everything regardless of what's currently filtered out of view.
+  var historySearchQuery = "";
+  function historyRowMatches(row, query) {
+    if (!query) return true;
+    var haystack = ((row.dataset.name || "") + " " + (row.dataset.room || "") + " " + (row.dataset.gift || "")).toLowerCase();
+    return haystack.indexOf(query) !== -1;
+  }
   function toggleHistoryEmpty() {
     var list = document.getElementById("historyList");
     var empty = document.getElementById("historyEmpty");
-    if (!list || !empty) return;
-    empty.style.display = list.children.length ? "none" : "";
+    var searchEmpty = document.getElementById("historySearchEmpty");
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll(".history-row"));
+    var query = historySearchQuery.trim().toLowerCase();
+    var visibleCount = 0;
+    rows.forEach(function (row) {
+      var matches = historyRowMatches(row, query);
+      row.style.display = matches ? "" : "none";
+      if (matches) visibleCount++;
+    });
+    if (empty) empty.style.display = rows.length ? "none" : "";
+    if (searchEmpty) searchEmpty.style.display = (rows.length && query && !visibleCount) ? "" : "none";
   }
 
   // Previous Occupants records are read-only once filed — a collapsed
@@ -3014,36 +3017,22 @@
     });
   }
 
-  var historyMoreToggle = document.getElementById("historyMoreToggle");
-  var historyMoreFields = document.getElementById("historyMoreFields");
-  if (historyMoreToggle) {
-    historyMoreToggle.addEventListener("click", function () {
-      historyMoreFields.classList.toggle("open");
+  // Previous Occupants has no manual entry — records only ever get filed by
+  // archiveRoomCardBeforeRemove() above (a real checkout). This wiring just
+  // filters the read-only list that results.
+  var historySearchInput = document.getElementById("historySearchInput");
+  var historySearchBtn = document.getElementById("historySearchBtn");
+  function runHistorySearch() {
+    historySearchQuery = historySearchInput ? historySearchInput.value : "";
+    toggleHistoryEmpty();
+  }
+  if (historySearchInput) {
+    historySearchInput.addEventListener("input", runHistorySearch);
+    historySearchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); runHistorySearch(); }
     });
   }
-
-  function addHistoryFromComposer() {
-    var nameInput = document.getElementById("historyName");
-    var name = nameInput.value.trim();
-    if (!name) { nameInput.focus(); return; }
-    addHistoryEntry({
-      name: name,
-      room: document.getElementById("historyRoom").value.trim(),
-      fromISO: document.getElementById("historyFrom").value,
-      toISO: document.getElementById("historyTo").value,
-      gift: document.getElementById("historyGift").value.trim()
-    });
-    nameInput.value = "";
-    document.getElementById("historyRoom").value = "";
-    document.getElementById("historyFrom").value = "";
-    document.getElementById("historyTo").value = "";
-    document.getElementById("historyGift").value = "";
-    if (historyMoreFields) historyMoreFields.classList.remove("open");
-  }
-  var historySendBtn = document.getElementById("historySend");
-  var historySendBottomBtn = document.getElementById("historySendBottom");
-  if (historySendBtn) historySendBtn.addEventListener("click", addHistoryFromComposer);
-  if (historySendBottomBtn) historySendBottomBtn.addEventListener("click", addHistoryFromComposer);
+  if (historySearchBtn) historySearchBtn.addEventListener("click", runHistorySearch);
 
   // ---------- composer wiring: tasks ----------
   var taskMoreToggle = document.getElementById("taskMoreToggle");
