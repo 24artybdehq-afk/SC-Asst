@@ -475,17 +475,48 @@
     box-shadow: var(--shadow);
     padding: 0;
   }
-  .history-row { border-left-color: var(--brass); padding: 12px 14px; }
-  .history-row .grid {
-    display: grid;
-    grid-template-columns: 1.3fr 0.9fr auto auto 1.2fr auto;
-    gap: 10px;
+  .history-row { border-left-color: var(--brass); }
+  .history-row > summary.history-row-summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
   }
-  @media (max-width: 760px) {
-    .history-row .grid { grid-template-columns: 1fr 1fr; }
+  .history-row > summary::-webkit-details-marker { display: none; }
+  .history-row > summary .hrs-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
   }
-  .history-row .duration-sep { color: var(--ink-dim); font-size: 0.8rem; padding: 0 2px; }
+  .history-row > summary .hrs-name {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .history-row > summary .hrs-duration {
+    color: var(--ink-dim);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .history-row > summary .hrs-chevron {
+    color: var(--ink-dim);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .history-row[open] > summary .hrs-chevron { transform: rotate(90deg); }
+  .history-row[open] > summary.history-row-summary { border-bottom: 1px solid var(--line); }
+  .history-row > .history-detail { padding: 14px; }
+  .history-actions-row { display: flex; justify-content: flex-end; margin-top: 10px; }
   /* Priority colors the left edge of a task row so it reads at a glance
      without opening it. Overdue always wins over priority, and washes the
      whole row red so it's unmissable in the list. */
@@ -1198,9 +1229,9 @@
 
   <nav class="tabs">
     <button type="button" data-tab="tasks" data-local-active="true">Tasks</button>
-    <button type="button" data-tab="rooms">Mess &amp; Rooms</button>
-    <button type="button" data-tab="personal">Personal Tasks</button>
+    <button type="button" data-tab="rooms">Rooms</button>
     <button type="button" data-tab="history">Previous Occupants</button>
+    <button type="button" data-tab="personal">Personal Tasks</button>
   </nav>
 
   <!-- TASKS PANEL -->
@@ -2873,69 +2904,76 @@
     empty.style.display = list.children.length ? "none" : "";
   }
 
+  // Previous Occupants records are read-only once filed — a collapsed
+  // summary (name + duration) that expands on click to show the rest. The
+  // real data lives in data-* attributes on the row itself (not in editable
+  // form fields), which is what makes the record tamper-proof: there's
+  // nothing in the DOM a viewer can type into.
+  function historyDuration(fromISO, toISO) {
+    if (fromISO && toISO) return fmtDate(fromISO) + " – " + fmtDate(toISO);
+    if (fromISO) return "From " + fmtDate(fromISO);
+    if (toISO) return "Until " + fmtDate(toISO);
+    return "Dates not recorded";
+  }
+
   function buildHistoryRow(data) {
-    var row = document.createElement("div");
+    var row = document.createElement("details");
     row.className = "history-row";
+    row.dataset.name = data.name || "";
+    row.dataset.room = data.room || "";
+    row.dataset.fromIso = data.fromISO || "";
+    row.dataset.toIso = data.toISO || "";
+    row.dataset.gift = data.gift || "";
 
-    var grid = document.createElement("div");
-    grid.className = "grid";
+    var summary = document.createElement("summary");
+    summary.className = "history-row-summary";
+    summary.innerHTML =
+      '<span class="hrs-left"><span class="hrs-name"></span><span class="hrs-duration"></span></span>' +
+      '<span class="hrs-chevron">▸</span>';
+    summary.querySelector(".hrs-name").textContent = data.name || "Unnamed occupant";
+    summary.querySelector(".hrs-duration").textContent = historyDuration(data.fromISO, data.toISO);
+    row.appendChild(summary);
 
-    function wrap(labelText, node) {
+    function readOnlyField(labelText, text, placeholder) {
       var box = document.createElement("div");
       var lbl = document.createElement("span");
       lbl.className = "field-label";
       lbl.textContent = labelText;
+      var val = document.createElement("div");
+      val.className = "protocol-text";
+      val.textContent = text || placeholder || "—";
       box.appendChild(lbl);
-      box.appendChild(node);
+      box.appendChild(val);
       return box;
     }
-    function ce(cls, text, placeholder) {
-      var d = document.createElement("div");
-      d.className = "task-text " + cls;
-      d.setAttribute("contenteditable", "true");
-      d.setAttribute("data-placeholder", placeholder || "");
-      d.textContent = text || "";
-      return d;
-    }
 
-    var nameCell = ce("history-name-field", data.name, "Occupant name");
-    var nameWrap = wrap("Name", nameCell);
+    var detail = document.createElement("div");
+    detail.className = "history-detail";
 
-    var roomCell = ce("history-room-field", data.room, "Room #");
-    var roomWrap = wrap("Room(s) allotted", roomCell);
+    var grid = document.createElement("div");
+    grid.className = "detail-grid";
+    grid.appendChild(readOnlyField("Room(s) allotted", data.room, "Not recorded"));
+    grid.appendChild(readOnlyField("From", fmtDate(data.fromISO), "Not recorded"));
+    grid.appendChild(readOnlyField("To", fmtDate(data.toISO), "Not recorded"));
+    grid.appendChild(readOnlyField("Gift given", data.gift, "None recorded"));
+    detail.appendChild(grid);
 
-    var fromCell = document.createElement("input");
-    fromCell.type = "date";
-    fromCell.className = "date-cell history-from-cell";
-    fromCell.value = data.fromISO || "";
-    var fromWrap = wrap("From", fromCell);
-
-    var toCell = document.createElement("input");
-    toCell.type = "date";
-    toCell.className = "date-cell history-to-cell";
-    toCell.value = data.toISO || "";
-    var toWrap = wrap("To", toCell);
-
-    var giftCell = ce("history-gift-field", data.gift, "None recorded");
-    var giftWrap = wrap("Gift given", giftCell);
-
+    var actionsRow = document.createElement("div");
+    actionsRow.className = "history-actions-row";
     var removeBtn = document.createElement("button");
     removeBtn.type = "button";
     removeBtn.className = "remove-btn";
-    removeBtn.textContent = "Delete";
-    removeBtn.addEventListener("click", function () {
+    removeBtn.textContent = "Delete record";
+    removeBtn.addEventListener("click", function (e) {
+      e.preventDefault(); // don't let the click also toggle the <details>
       row.remove();
       toggleHistoryEmpty();
       scheduleSave();
     });
+    actionsRow.appendChild(removeBtn);
+    detail.appendChild(actionsRow);
 
-    grid.appendChild(nameWrap);
-    grid.appendChild(roomWrap);
-    grid.appendChild(fromWrap);
-    grid.appendChild(toWrap);
-    grid.appendChild(giftWrap);
-    grid.appendChild(removeBtn);
-    row.appendChild(grid);
+    row.appendChild(detail);
 
     return row;
   }
@@ -2967,11 +3005,11 @@
   function serializeHistory() {
     return Array.prototype.map.call(document.querySelectorAll("#historyList .history-row"), function (row) {
       return {
-        name: textOf(row.querySelector(".history-name-field")),
-        room: textOf(row.querySelector(".history-room-field")),
-        fromISO: (row.querySelector(".history-from-cell") || {}).value || "",
-        toISO: (row.querySelector(".history-to-cell") || {}).value || "",
-        gift: textOf(row.querySelector(".history-gift-field"))
+        name: row.dataset.name || "",
+        room: row.dataset.room || "",
+        fromISO: row.dataset.fromIso || "",
+        toISO: row.dataset.toIso || "",
+        gift: row.dataset.gift || ""
       };
     });
   }
