@@ -1494,7 +1494,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1552,7 +1552,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1610,7 +1610,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1668,7 +1668,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1726,7 +1726,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1784,7 +1784,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -1842,7 +1842,7 @@
           <div><span class="field-label">Check-out</span><div class="datetime-pair"><input type="date" class="date-cell checkout-cell" data-iso=""><div class="time-picker" data-local-open="false"><button type="button" class="chip time-cell checkout-time-cell time-picker-trigger" data-time=""></button><div class="time-picker-panel" artifact-local></div></div></div></div>
           <button type="button" class="chip status-chip" data-state="Vacant">Vacant</button>
           <button type="button" class="edit-record-btn">Edit record</button>
-          <button type="button" class="remove-btn">Remove</button>
+          <button type="button" class="remove-btn">Check out</button>
         </div>
         <details class="more">
           <summary>Reception &amp; protocol</summary>
@@ -2785,14 +2785,12 @@
     var removeBtn = document.createElement("button");
     removeBtn.type = "button";
     removeBtn.className = "remove-btn";
-    removeBtn.textContent = "Remove";
+    removeBtn.textContent = "Check out";
     removeBtn.addEventListener("click", function () {
-      // Before a room record is wiped, archive it to Previous Occupants —
-      // only when there was actually someone in it (an already-vacant room
-      // being tidied away shouldn't leave a phantom "occupant").
-      archiveRoomCardBeforeRemove(card);
-      card.remove();
-      recompute();
+      // Rooms can never be deleted once added — "Check out" archives the
+      // current occupant (if any) to Previous Occupants and clears the
+      // room back to Vacant, but the room card itself always stays.
+      checkOutRoomCard(card);
     });
 
     var editBtn = document.createElement("button");
@@ -3003,6 +3001,55 @@
     var fromISO = ciCell ? (ciCell.getAttribute("data-iso") || ciCell.value || "") : "";
     var toISO = coCell ? (coCell.getAttribute("data-iso") || coCell.value || "") : "";
     addHistoryEntry({ name: occName, room: roomName, fromISO: fromISO, toISO: toISO, gift: giftText });
+  }
+
+  // Rooms are permanent once added — there is no way to delete a room
+  // record from the app, by design. "Check out" is the room-card action
+  // that used to be called "Remove": it files the departing occupant to
+  // Previous Occupants (via archiveRoomCardBeforeRemove above) and clears
+  // every guest-specific field back to its empty state, but it never
+  // removes the card itself — the room stays on the board, ready for the
+  // next allotment.
+  function checkOutRoomCard(card) {
+    archiveRoomCardBeforeRemove(card);
+
+    function clearField(selector) {
+      var el = card.querySelector(selector);
+      if (el) el.textContent = "";
+    }
+    clearField(".occupant-field");
+    clearField(".guests-field");
+    clearField(".unit-field");
+    clearField(".contact-field");
+    clearField(".bouquet-type-field");
+    clearField(".fruit-basket-field");
+    clearField(".chocolate-box-field");
+    clearField(".waiter-name-field");
+    clearField(".welcome-drinks-field");
+    clearField(".gift-what-field");
+
+    var checkinCell = card.querySelector(".checkin-cell");
+    if (checkinCell) { checkinCell.value = ""; checkinCell.setAttribute("data-iso", ""); }
+    var checkoutCell = card.querySelector(".checkout-cell");
+    if (checkoutCell) { checkoutCell.value = ""; checkoutCell.setAttribute("data-iso", ""); }
+    var checkinTime = card.querySelector(".checkin-time-cell");
+    if (checkinTime) { checkinTime.setAttribute("data-time", ""); checkinTime.textContent = ""; }
+    var checkoutTime = card.querySelector(".checkout-time-cell");
+    if (checkoutTime) { checkoutTime.setAttribute("data-time", ""); checkoutTime.textContent = ""; }
+
+    Array.prototype.forEach.call(card.querySelectorAll(".reception-person"), function (row) { row.remove(); });
+    Array.prototype.forEach.call(card.querySelectorAll(".meal-row"), function (row) { row.remove(); });
+    Array.prototype.forEach.call(card.querySelectorAll(
+      ".bouquet-given-pill input, .fruit-basket-pill input, .chocolate-box-pill input, " +
+      ".mess-waiter-pill input, .welcome-drinks-pill input, .gift-planned-pill input, " +
+      ".golpogriho-pill input, .rent-charged-pill input, .costs-paid-pill input"
+    ), function (cb) { cb.checked = false; });
+
+    var statusChip = card.querySelector(".status-chip");
+    if (statusChip) { statusChip.setAttribute("data-state", "Vacant"); statusChip.textContent = "Vacant"; }
+
+    recompute();
+    scheduleSave();
   }
 
   function serializeHistory() {
@@ -3368,9 +3415,8 @@
     var rm = card.querySelector(".remove-btn");
     if (rm) {
       rm.addEventListener("click", function () {
-        archiveRoomCardBeforeRemove(card);
-        card.remove();
-        recompute();
+        // Rooms can never be deleted once added — see checkOutRoomCard().
+        checkOutRoomCard(card);
       });
     }
     card.querySelectorAll(".time-picker").forEach(wireTimePicker);
