@@ -1141,6 +1141,10 @@
     flex-direction: column;
     align-items: center;
     gap: 3px;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
   }
   .room-box-name {
     font-size: 0.95rem;
@@ -3052,6 +3056,18 @@
     scheduleSave();
   }
 
+  // Full, permanent deletion of a room — the one way a room actually
+  // leaves the board once added. Reached only via a deliberate long-press
+  // on its tile in the Room status board (with a confirm prompt), never
+  // from an ordinary click or from the "Check out" button, so a room
+  // can't be wiped out by accident.
+  function deleteRoomEntirely(card) {
+    archiveRoomCardBeforeRemove(card);
+    card.remove();
+    recompute();
+    scheduleSave();
+  }
+
   function serializeHistory() {
     return Array.prototype.map.call(document.querySelectorAll("#historyList .history-row"), function (row) {
       return {
@@ -3702,7 +3718,34 @@
           boxOcc.textContent = entry.occupant;
           box.appendChild(boxOcc);
         }
+        // Long-press (or press-and-hold with a mouse) a tile to delete that
+        // room entirely — a confirm prompt guards it so a slightly-too-long
+        // tap never deletes a room by accident. A normal, short click keeps
+        // its existing behavior (allot a vacant room / open an occupied
+        // one) via the longPressFired guard below.
+        var pressTimer = null;
+        var longPressFired = false;
+        function clearPressTimer() {
+          if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+        }
+        box.addEventListener("pointerdown", function (e) {
+          if (e.button !== undefined && e.button !== 0) return; // left click / touch only
+          longPressFired = false;
+          clearPressTimer();
+          pressTimer = setTimeout(function () {
+            longPressFired = true;
+            var occText = entry.occupant ? (" It's currently occupied by " + entry.occupant + ".") : "";
+            if (window.confirm("Delete room \"" + entry.name + "\"?" + occText + " This can't be undone.")) {
+              deleteRoomEntirely(entry.card);
+            }
+          }, 550);
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(function (evt) {
+          box.addEventListener(evt, clearPressTimer);
+        });
+        box.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         box.addEventListener("click", function () {
+          if (longPressFired) { longPressFired = false; return; }
           if (entry.status === "Vacant") {
             startRoomAllotment(entry.name);
           } else {
